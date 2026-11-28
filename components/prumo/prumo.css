@@ -82,7 +82,7 @@
   /* Hover says "this is clickable" clearly: booking darkens and gains a shadow, outline buttons fill with ink */
   .pr-btn--book:hover { background: #8e3722; box-shadow: 0 6px 16px rgba(163, 65, 42, 0.28); }
   .pr-btn--line:hover { background: var(--ink); color: var(--paper-light); }
-  .pr-btn--paper:hover { background: #fff; }
+  .pr-btn--paper:hover { background: transparent; color: var(--paper-light); border-color: var(--paper-light); }
 }
 
 .pr-link { color: var(--ink); text-underline-offset: 3px; }
@@ -177,18 +177,19 @@
 /* The one orchestrated moment: as the page opens, the plumb line drops once and the
    weight settles at the bottom. No swing: it read as if it followed the mouse. */
 @media (prefers-reduced-motion: no-preference) {
-  .pr-plumb-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pr-drop 900ms var(--ease-out) 200ms forwards; }
-  .pr-plumb-weight { opacity: 0; animation: pr-appear 240ms ease-out 900ms forwards; }
-  .pr-plate-tag { opacity: 0; animation: pr-appear 400ms ease-out 1600ms forwards; }
+  .pr-plumb-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pr-drop 1500ms var(--ease-in-out) 300ms forwards; }
+  .pr-plumb-weight { opacity: 0; transform-box: fill-box; transform-origin: top; animation: pr-weight 500ms var(--ease-out) 1700ms both; }
+  .pr-plate-tag { opacity: 0; animation: pr-appear 400ms ease-out 2100ms forwards; }
   /* Then the assessment points light up from the ear down to the ankle, as the physio checks them */
-  .pr-plate .pr-person-mark { transform-box: fill-box; transform-origin: center; animation: pr-mark 420ms var(--ease-out) both; animation-delay: calc(1000ms + var(--i) * 140ms); }
+  .pr-plate .pr-person-mark { transform-box: fill-box; transform-origin: center; animation: pr-mark 420ms var(--ease-out) both; animation-delay: calc(2000ms + var(--i) * 160ms); }
 }
 @keyframes pr-drop { to { stroke-dashoffset: 0; } }
 @keyframes pr-appear { to { opacity: 1; } }
+@keyframes pr-weight { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
 @keyframes pr-mark { 0% { opacity: 0; transform: scale(0.4); } 60% { opacity: 1; transform: scale(1.5); } 100% { opacity: 1; transform: scale(1); } }
 /* Once drawn, the plumb line is dashed like a construction line */
 @media (prefers-reduced-motion: no-preference) {
-  .pr-plumb-line { animation-name: pr-drop, pr-dash; animation-duration: 900ms, 1ms; animation-delay: 200ms, 1100ms; animation-fill-mode: forwards, forwards; }
+  .pr-plumb-line { animation-name: pr-drop, pr-dash; animation-duration: 1500ms, 1ms; animation-delay: 300ms, 1800ms; animation-fill-mode: forwards, forwards; }
 }
 @keyframes pr-dash { to { stroke-dasharray: 4 5; stroke-dashoffset: 0; } }
 

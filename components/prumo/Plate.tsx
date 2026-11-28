@@ -11,10 +11,11 @@ export function Plate({ labels, caption }: { labels: { ear: string; spine: strin
     { n: 2, at: [j.t[0] - 8, j.t[1]] as const, side: -1, text: labels.spine },
     { n: 3, at: j.hip, side: 1, text: labels.hip },
   ];
-  const bobY = FLOOR + 6;
+  // The weight hangs well below the feet, so the line reads as a plumb line and not part of the body.
+  const bobY = FLOOR + 44;
   return (
     <figure className="pr-plate">
-      <svg viewBox="20 0 260 670" role="img" aria-labelledby="pr-plate-cap">
+      <svg viewBox="20 0 260 712" role="img" aria-labelledby="pr-plate-cap">
         <line x1={LINE_X} y1="0" x2={LINE_X} y2={bobY} className="pr-plumb-line" pathLength={1} />
         <Posture pose={1} />
         <path d={`M ${LINE_X} ${bobY} l -8 9 l 8 24 l 8 -24 z`} className="pr-plumb-weight" />

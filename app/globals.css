@@ -385,6 +385,12 @@ h3 {
   padding: clamp(20px, 4vw, 36px);
 }
 
+/* Dark theme: a lilac glow like the hero's, instead of the near-black --deep. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cover--rong { background: radial-gradient(80% 70% at 30% 30%, #3b2a78, #1f1647 75%); }
+}
+:root[data-theme="dark"] .cover--rong { background: radial-gradient(80% 70% at 30% 30%, #3b2a78, #1f1647 75%); }
+
 .rong-line {
   display: grid;
   gap: 2px;

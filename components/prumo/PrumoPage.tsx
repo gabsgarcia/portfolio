@@ -88,16 +88,18 @@ export function PrumoPage({ lang }: { lang: Lang }) {
             <h2 id="pr-steps-title">{t.stepsTitle}</h2>
             <p>{t.stepsLead}</p>
           </div>
-          <StepsSpine steps={t.steps} label={t.stepsSpineLabel} />
-          <aside className="pr-wear">
-            <h3>{t.stepsWear.title}</h3>
-            <p>{t.stepsWear.text}</p>
-          </aside>
-          <div className="pr-actions">
-            <DemoAction className="pr-btn pr-btn--book" message={t.demoToast.whatsapp}>
-              {t.ctaBook}
-            </DemoAction>
-          </div>
+          {/* The figure stays beside the steps until the booking button, so it is seen standing aligned at the end */}
+          <StepsSpine steps={t.steps} label={t.stepsSpineLabel}>
+            <aside className="pr-wear">
+              <h3>{t.stepsWear.title}</h3>
+              <p>{t.stepsWear.text}</p>
+            </aside>
+            <div className="pr-actions">
+              <DemoAction className="pr-btn pr-btn--book" message={t.demoToast.whatsapp}>
+                {t.ctaBook}
+              </DemoAction>
+            </div>
+          </StepsSpine>
         </section>
 
         {/* Myths, printed like a blueprint: the one dark band of the page */}

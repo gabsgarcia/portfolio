@@ -1,5 +1,5 @@
 import type { CoverKind } from "@/content/projects";
-import { Spine } from "@/components/prumo/Spine";
+import { Posture } from "@/components/prumo/Posture";
 
 // Drawn covers: a faithful sketch of each product's main screen, made in
 // HTML so it stays sharp and themed. Swap for real screenshots any time
@@ -71,9 +71,9 @@ function PrumoCover({ lang }: { lang: "pt" | "en" }) {
   const a = lang === "pt" ? "Na maioria dos casos, pode. A avaliação define o que fazer no seu caso." : "In most cases, yes. The assessment decides what is right for you.";
   return (
     <div className="cover cover--prumo" aria-hidden="true">
-      <svg className="prumo-cv-spine" viewBox="60 0 180 620">
-        <path className="prumo-cv-line" d="M150 6V600" />
-        <Spine pose={1} />
+      <svg className="prumo-cv-spine" viewBox="96 20 120 610">
+        <path className="prumo-cv-line" d="M150 6V630" />
+        <Posture pose={1} landmarks={false} />
       </svg>
       <div className="prumo-cv-chat">
         <span className="prumo-cv-name">Prumo</span>

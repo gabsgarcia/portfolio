@@ -167,11 +167,11 @@ export const projects: Project[] = [
       },
       solution: {
         pt: [
-          "Uma página com um objetivo só: agendar a avaliação inicial. A primeira aula é contada passo a passo, com o tempo de cada etapa, e o desenho da coluna vai se alinhando enquanto a pessoa lê.",
+          "Uma página com um objetivo só: agendar a avaliação inicial. A primeira aula é contada passo a passo, com o tempo de cada etapa, e um boneco de traço vai se endireitando enquanto a pessoa lê.",
           "O assistente responde com uma base de respostas escrita pelo estúdio, que o dono pode editar. Ele não dá diagnóstico, manda procurar um médico diante de sinais de alerta e, quando não sabe, diz isso e oferece a recepção.",
         ],
         en: [
-          "One page with a single goal: booking the first assessment. The first class is told step by step, with the time each part takes, and the drawing of the spine straightens as the visitor reads.",
+          "One page with a single goal: booking the first assessment. The first class is told step by step, with the time each part takes, and a stick figure straightens up as the visitor reads.",
           "The assistant answers from a knowledge base written by the studio, which the owner can edit. It never diagnoses, points to a doctor when there are warning signs and, when it doesn't know, says so and offers reception.",
         ],
       },
@@ -180,14 +180,14 @@ export const projects: Project[] = [
           { name: "Prancha de anatomia, não branco de hospital", text: "Papel milimetrado, tinta azul e um fio de prumo vermelho: a linha que o estúdio usa para avaliar a postura virou a marca. O laranja tijolo aparece só no botão de agendar." },
           { name: "Um assistente que admite quando não sabe", text: "Ele responde só com as informações do estúdio. Pergunta fora disso vira um botão para a recepção. Nenhum dado pessoal é pedido nem guardado." },
           { name: "Custo sob controle", text: "Modelo rápido e barato, a base inteira em cache, limite de perguntas por visitante e por dia, e teto de gasto na conta. O cliente sabe quanto vai pagar no mês." },
-          { name: "Um só momento de movimento", text: "O fio de prumo desce e balança ao abrir a página, e a coluna se alinha na seção da primeira aula. Quem pede menos movimento vê tudo parado." },
+          { name: "Um só momento de movimento", text: "O fio de prumo desce ao abrir a página, e um boneco de traço, como o da ficha de avaliação, se endireita enquanto a pessoa lê a primeira aula. Quem pede menos movimento vê tudo parado." },
           { name: "Mapa só quando pedido", text: "O mapa do Google carrega só com um toque: a página fica mais leve e nada vai para o Google antes disso. O formulário tem uma armadilha invisível para robôs de spam." },
         ],
         en: [
           { name: "An anatomy plate, not hospital white", text: "Graph paper, blue ink and a red plumb line: the line the studio uses to assess posture became the brand. Brick orange appears only on the booking button." },
           { name: "An assistant that admits when it doesn't know", text: "It answers only from the studio's information. Anything else becomes a button to reception. No personal data is asked for or stored." },
           { name: "Costs under control", text: "A fast, low-cost model, the whole knowledge base cached, a daily question limit per visitor and for the whole site, and a spending cap on the account. The client knows what the month will cost." },
-          { name: "One moment of motion", text: "The plumb line drops and swings as the page opens, and the spine straightens in the first-class section. Visitors who ask for less motion see it all static." },
+          { name: "One moment of motion", text: "The plumb line drops as the page opens, and a stick figure, like the one on an assessment sheet, straightens up as the visitor reads about the first class. Visitors who ask for less motion see it all static." },
           { name: "Map only when asked", text: "Google's map loads only on a tap: the page is lighter and nothing goes to Google before that. The form has an invisible trap for spam bots." },
         ],
       },

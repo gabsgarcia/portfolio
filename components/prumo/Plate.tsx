@@ -1,42 +1,38 @@
-import { CENTER, place, Spine, vertebrae, yOf } from "./Spine";
+import { FLOOR, joints, LINE_X, Posture } from "./Posture";
 
 /**
- * The hero picture: plate 1 of an anatomy book. The aligned spine, the plumb line that
- * drops beside it as the page opens, and three numbered callouts explained in the legend.
+ * The hero picture: plate 1 of an anatomy book. A person standing aligned, the plumb line
+ * that drops beside them as the page opens, and three numbered callouts explained in the legend.
  */
-export function Plate({ labels, caption }: { labels: { c7: string; t12: string; l5: string; line: string }; caption: string }) {
+export function Plate({ labels, caption }: { labels: { ear: string; spine: string; hip: string; line: string }; caption: string }) {
+  const j = joints(1);
   const marks = [
-    { n: 1, id: "C7", side: -1, text: labels.c7 },
-    { n: 2, id: "T12", side: 1, text: labels.t12 },
-    { n: 3, id: "L5", side: -1, text: labels.l5 },
+    { n: 1, at: j.ear, side: 1, text: labels.ear },
+    { n: 2, at: [j.t[0] - 8, j.t[1]] as const, side: -1, text: labels.spine },
+    { n: 3, at: j.hip, side: 1, text: labels.hip },
   ];
-  const last = vertebrae[vertebrae.length - 1];
-  const bobY = last.y + last.h + 96;
+  // The weight hangs well below the feet, so the line reads as a plumb line and not part of the body.
+  const bobY = FLOOR + 44;
   return (
     <figure className="pr-plate">
-      <svg viewBox="0 0 300 640" role="img" aria-labelledby="pr-plate-cap">
-        <g className="pr-plumb-bob" style={{ transformOrigin: `${CENTER - 4}px 0px` }}>
-          <line x1={CENTER - 4} y1="0" x2={CENTER - 4} y2={bobY} className="pr-plumb-line" pathLength={1} />
-          <path d={`M ${CENTER - 4} ${bobY} l -9 10 l 9 26 l 9 -26 z`} className="pr-plumb-weight" />
-        </g>
-        <Spine pose={1} className="pr-spine" />
+      <svg viewBox="20 0 260 712" role="img" aria-labelledby="pr-plate-cap">
+        <line x1={LINE_X} y1="0" x2={LINE_X} y2={bobY} className="pr-plumb-line" pathLength={1} />
+        <Posture pose={1} />
+        <path d={`M ${LINE_X} ${bobY} l -8 9 l 8 24 l 8 -24 z`} className="pr-plumb-weight" />
         {marks.map((m) => {
-          const v = vertebrae.find((x) => x.id === m.id)!;
-          const p = place(v, 1);
-          const y = yOf(m.id);
-          const edge = p.x + (m.side < 0 ? -v.w / 2 - 4 : v.w / 2 + v.w * 0.6 + 4);
           const end = m.side < 0 ? 40 : 262;
+          const start = m.at[0] + (m.side < 0 ? -10 : 10);
           return (
             <g key={m.n} className="pr-callout">
-              <line x1={edge} y1={y} x2={end + (m.side < 0 ? 12 : -12)} y2={y} />
-              <circle cx={end} cy={y} r="11" />
-              <text x={end} y={y + 4} textAnchor="middle">
+              <line x1={start} y1={m.at[1]} x2={end + (m.side < 0 ? 12 : -12)} y2={m.at[1]} />
+              <circle cx={end} cy={m.at[1]} r="11" />
+              <text x={end} y={m.at[1] + 4} textAnchor="middle">
                 {m.n}
               </text>
             </g>
           );
         })}
-        <text className="pr-plate-tag" x={CENTER + 4} y={bobY + 54}>
+        <text className="pr-plate-tag" x={LINE_X + 14} y={bobY + 28}>
           {labels.line}
         </text>
       </svg>

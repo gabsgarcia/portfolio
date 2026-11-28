@@ -70,7 +70,7 @@
   min-height: 48px; padding: 12px 22px;
   border: 1.5px solid transparent; border-radius: var(--radius);
   font-weight: 500; font-size: 1rem; line-height: 1.2; text-decoration: none;
-  transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 .pr-btn:active { transform: scale(0.97); }
 .pr-btn--book { background: var(--brick); color: var(--on-brick); }
@@ -79,8 +79,10 @@
 .pr-btn--sm { min-height: 40px; padding: 8px 16px; font-size: 0.9375rem; }
 .pr-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
 @media (hover: hover) and (pointer: fine) {
-  .pr-btn--book:hover { background: #8e3722; }
-  .pr-btn--line:hover { background: #fff; }
+  /* Hover says "this is clickable" clearly: booking darkens and gains a shadow, outline buttons fill with ink */
+  .pr-btn--book:hover { background: #8e3722; box-shadow: 0 6px 16px rgba(163, 65, 42, 0.28); }
+  .pr-btn--line:hover { background: var(--ink); color: var(--paper-light); }
+  .pr-btn--paper:hover { background: transparent; color: var(--paper-light); border-color: var(--paper-light); }
 }
 
 .pr-link { color: var(--ink); text-underline-offset: 3px; }
@@ -103,8 +105,8 @@
 .pr-brand-bob path,
 .pr-footer-bob path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
 .pr-header nav { display: flex; gap: 22px; margin-left: auto; font-size: 0.9375rem; }
-.pr-header nav a { text-decoration: none; color: var(--muted); }
-.pr-header nav a:hover { color: var(--text); }
+.pr-header nav a { text-decoration: underline 1.5px transparent; text-underline-offset: 6px; color: var(--muted); transition: color 160ms ease, text-decoration-color 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .pr-header nav a:hover { color: var(--text); text-decoration-color: var(--brick); } }
 .pr-header nav abbr { text-decoration: none; font-weight: 500; }
 @media (max-width: 860px) {
   .pr-header nav a:not(:last-child) { display: none; }
@@ -155,14 +157,14 @@
   border: 1.2px solid var(--ink); border-radius: 50%; font-size: 0.75rem; color: var(--ink);
 }
 
-.pr-vertebra rect,
-.pr-vertebra path {
-  fill: var(--paper-light); stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-.pr-vertebra path + path,
-.pr-vertebra rect + path { fill: none; }
-.pr-vertebra--moves { transition: transform 900ms var(--ease-in-out); }
+.pr-person-limb,
+.pr-person-arm { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.pr-person-arm { stroke-opacity: 0.5; }
+.pr-person-ticks { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.pr-person-head { fill: var(--paper-light); stroke: var(--ink); stroke-width: 5; }
+.pr-person-nose { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.pr-person-joint { fill: var(--paper-light); stroke: var(--ink); stroke-width: 3; }
+.pr-person-mark { fill: var(--brick); stroke: var(--paper-light); stroke-width: 1.5; }
 
 .pr-plumb-line { stroke: var(--brick); stroke-width: 1.2; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
 .pr-plumb-weight { fill: var(--brick); }
@@ -172,26 +174,22 @@
 .pr-plate-tag { font: 500 12px var(--font-prumo-label), sans-serif; fill: var(--ink); }
 .pr-plate-tag { fill: var(--brick); }
 
-/* The one orchestrated moment: as the page opens, the plumb line drops and the weight
-   swings to rest beside the spine. */
+/* The one orchestrated moment: as the page opens, the plumb line drops once and the
+   weight settles at the bottom. No swing: it read as if it followed the mouse. */
 @media (prefers-reduced-motion: no-preference) {
-  .pr-plumb-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pr-drop 900ms var(--ease-out) 200ms forwards; }
-  .pr-plumb-weight { opacity: 0; animation: pr-appear 240ms ease-out 900ms forwards; }
-  .pr-plumb-bob { animation: pr-swing 2600ms var(--ease-out) 900ms both; }
-  .pr-plate-tag { opacity: 0; animation: pr-appear 400ms ease-out 1600ms forwards; }
+  .pr-plumb-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pr-drop 1500ms var(--ease-in-out) 300ms forwards; }
+  .pr-plumb-weight { opacity: 0; transform-box: fill-box; transform-origin: top; animation: pr-weight 500ms var(--ease-out) 1700ms both; }
+  .pr-plate-tag { opacity: 0; animation: pr-appear 400ms ease-out 2100ms forwards; }
+  /* Then the assessment points light up from the ear down to the ankle, as the physio checks them */
+  .pr-plate .pr-person-mark { transform-box: fill-box; transform-origin: center; animation: pr-mark 420ms var(--ease-out) both; animation-delay: calc(2000ms + var(--i) * 160ms); }
 }
 @keyframes pr-drop { to { stroke-dashoffset: 0; } }
 @keyframes pr-appear { to { opacity: 1; } }
-@keyframes pr-swing {
-  0% { transform: rotate(3.2deg); }
-  28% { transform: rotate(-2deg); }
-  52% { transform: rotate(1deg); }
-  74% { transform: rotate(-0.4deg); }
-  100% { transform: rotate(0deg); }
-}
+@keyframes pr-weight { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes pr-mark { 0% { opacity: 0; transform: scale(0.4); } 60% { opacity: 1; transform: scale(1.5); } 100% { opacity: 1; transform: scale(1); } }
 /* Once drawn, the plumb line is dashed like a construction line */
 @media (prefers-reduced-motion: no-preference) {
-  .pr-plumb-line { animation-name: pr-drop, pr-dash; animation-duration: 900ms, 1ms; animation-delay: 200ms, 1100ms; animation-fill-mode: forwards, forwards; }
+  .pr-plumb-line { animation-name: pr-drop, pr-dash; animation-duration: 1500ms, 1ms; animation-delay: 300ms, 1800ms; animation-fill-mode: forwards, forwards; }
 }
 @keyframes pr-dash { to { stroke-dasharray: 4 5; stroke-dashoffset: 0; } }
 
@@ -215,6 +213,7 @@
   .pr-steps-grid { grid-template-columns: minmax(0, 1fr) minmax(220px, 0.55fr); gap: 64px; }
 }
 .pr-steps { display: grid; }
+.pr-steps-col { display: grid; gap: 28px; align-content: start; }
 .pr-steps li {
   display: grid; grid-template-columns: 44px 1fr; gap: 16px;
   padding: 24px 0; border-bottom: 1px solid var(--rule);
@@ -230,15 +229,19 @@
 .pr-steps h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 6px; }
 .pr-step-time { font: 400 0.875rem/1 var(--font-prumo-label), sans-serif; color: var(--muted); }
 .pr-steps p { color: var(--muted); max-width: 54ch; }
-.pr-steps-figure { display: none; }
+/* Phones: a small figure stays in a narrow column beside the steps */
+@media (max-width: 859.98px) { .pr-steps-grid { grid-template-columns: minmax(0, 1fr) 64px; gap: 14px; } }
+.pr-steps-figure { position: sticky; top: 92px; align-self: start; }
+.pr-steps-figure svg { display: block; width: 100%; height: 210px; }
+.pr-steps-figure figcaption { display: none; }
 @media (min-width: 860px) {
-  .pr-steps-figure { display: block; position: sticky; top: 96px; align-self: start; }
-  .pr-steps-figure svg { display: block; width: 100%; max-height: calc(100vh - 180px); }
+  .pr-steps-figure { display: block; position: sticky; top: max(96px, calc(50vh - 280px)); align-self: start; }
+  .pr-steps-figure svg { display: block; width: 100%; height: min(500px, calc(100vh - 220px)); }
   .pr-steps-figure figcaption { margin-top: 10px; text-align: center; font: 400 0.875rem/1.4 var(--font-prumo-label), sans-serif; color: var(--muted); }
 }
 .pr-steps-line { stroke: var(--brick); stroke-width: 1.2; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
 .pr-wear {
-  margin: 36px 0 28px; padding: 20px 22px; max-width: 46rem;
+  margin-top: 8px; padding: 20px 22px; max-width: 46rem;
   background: var(--paper-light); border-left: 3px solid var(--ink);
 }
 .pr-wear h3 { margin-bottom: 6px; }
@@ -485,6 +488,5 @@
 @media (prefers-reduced-motion: reduce) {
   .pr-chat { animation: pr-fade 160ms ease; }
   .pr-toast { animation: pr-fade 160ms ease; }
-  .pr-vertebra--moves { transition: none; }
 }
 @keyframes pr-fade { from { opacity: 0; } }

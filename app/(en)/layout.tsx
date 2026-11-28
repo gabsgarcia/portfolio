@@ -7,7 +7,7 @@ export const metadata = baseMetadata("en");
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={fontVars} suppressHydrationWarning>
+    <html data-scroll-behavior="smooth" lang="en" className={fontVars} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

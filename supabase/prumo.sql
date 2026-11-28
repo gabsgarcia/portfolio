@@ -51,6 +51,12 @@ $$;
 
 revoke all on function prumo_take_question(text, date, int, int) from public, anon, authenticated;
 
+-- Newer Supabase projects no longer give the API roles access to new tables by default,
+-- so the server's role gets it explicitly (the site uses the secret/service role key).
+grant usage on schema public to service_role;
+grant select, insert, update, delete on prumo_knowledge, prumo_chat_usage to service_role;
+grant execute on function prumo_take_question(text, date, int, int) to service_role;
+
 -- Old rows are only counters; keep a month.
 delete from prumo_chat_usage where day < current_date - 30;
 

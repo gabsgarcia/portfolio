@@ -77,7 +77,9 @@ export function Posture({ pose, landmarks = true }: { pose: number; landmarks?: 
         <circle key={k} className="pr-person-joint" cx={j[k][0]} cy={j[k][1]} r="6" />
       ))}
       {landmarks &&
-        (["ear", "sh", "hip", "knee", "ank"] as const).map((k) => <circle key={k} className="pr-person-mark" cx={j[k][0]} cy={j[k][1]} r="4.5" />)}
+        (["ear", "sh", "hip", "knee", "ank"] as const).map((k, i) => (
+          <circle key={k} className="pr-person-mark" cx={j[k][0]} cy={j[k][1]} r="4.5" style={{ "--i": i } as React.CSSProperties} />
+        ))}
     </g>
   );
 }

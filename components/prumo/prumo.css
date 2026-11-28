@@ -70,7 +70,7 @@
   min-height: 48px; padding: 12px 22px;
   border: 1.5px solid transparent; border-radius: var(--radius);
   font-weight: 500; font-size: 1rem; line-height: 1.2; text-decoration: none;
-  transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 .pr-btn:active { transform: scale(0.97); }
 .pr-btn--book { background: var(--brick); color: var(--on-brick); }
@@ -79,8 +79,10 @@
 .pr-btn--sm { min-height: 40px; padding: 8px 16px; font-size: 0.9375rem; }
 .pr-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
 @media (hover: hover) and (pointer: fine) {
-  .pr-btn--book:hover { background: #8e3722; }
-  .pr-btn--line:hover { background: #fff; }
+  /* Hover says "this is clickable" clearly: booking darkens and gains a shadow, outline buttons fill with ink */
+  .pr-btn--book:hover { background: #8e3722; box-shadow: 0 6px 16px rgba(163, 65, 42, 0.28); }
+  .pr-btn--line:hover { background: var(--ink); color: var(--paper-light); }
+  .pr-btn--paper:hover { background: #fff; }
 }
 
 .pr-link { color: var(--ink); text-underline-offset: 3px; }
@@ -103,8 +105,8 @@
 .pr-brand-bob path,
 .pr-footer-bob path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
 .pr-header nav { display: flex; gap: 22px; margin-left: auto; font-size: 0.9375rem; }
-.pr-header nav a { text-decoration: none; color: var(--muted); }
-.pr-header nav a:hover { color: var(--text); }
+.pr-header nav a { text-decoration: underline 1.5px transparent; text-underline-offset: 6px; color: var(--muted); transition: color 160ms ease, text-decoration-color 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .pr-header nav a:hover { color: var(--text); text-decoration-color: var(--brick); } }
 .pr-header nav abbr { text-decoration: none; font-weight: 500; }
 @media (max-width: 860px) {
   .pr-header nav a:not(:last-child) { display: none; }
@@ -178,9 +180,12 @@
   .pr-plumb-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pr-drop 900ms var(--ease-out) 200ms forwards; }
   .pr-plumb-weight { opacity: 0; animation: pr-appear 240ms ease-out 900ms forwards; }
   .pr-plate-tag { opacity: 0; animation: pr-appear 400ms ease-out 1600ms forwards; }
+  /* Then the assessment points light up from the ear down to the ankle, as the physio checks them */
+  .pr-plate .pr-person-mark { transform-box: fill-box; transform-origin: center; animation: pr-mark 420ms var(--ease-out) both; animation-delay: calc(1000ms + var(--i) * 140ms); }
 }
 @keyframes pr-drop { to { stroke-dashoffset: 0; } }
 @keyframes pr-appear { to { opacity: 1; } }
+@keyframes pr-mark { 0% { opacity: 0; transform: scale(0.4); } 60% { opacity: 1; transform: scale(1.5); } 100% { opacity: 1; transform: scale(1); } }
 /* Once drawn, the plumb line is dashed like a construction line */
 @media (prefers-reduced-motion: no-preference) {
   .pr-plumb-line { animation-name: pr-drop, pr-dash; animation-duration: 900ms, 1ms; animation-delay: 200ms, 1100ms; animation-fill-mode: forwards, forwards; }

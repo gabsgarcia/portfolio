@@ -16,17 +16,17 @@ export const mapEmbed = (lang: Lang) =>
   `https://www.google.com/maps?q=${mapQuery}&z=16&hl=${lang === "pt" ? "pt-BR" : "en"}&output=embed`;
 export const mapLink = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
-export type PhotoKey = "mola" | "reformer";
+export type PhotoKey = "espaldar" | "reformer";
 
 /** What each photo shows. Used as alt text and as the caption of the placeholder. */
 export const photos: Record<PhotoKey, T> = {
-  mola: {
-    pt: "Mola de aço presa à barra de madeira do Reformer, com luz de lado.",
-    en: "Steel spring hooked to the Reformer's wooden bar, lit from the side.",
+  espaldar: {
+    pt: "Espaldar de madeira na parede azul-acinzentada do estúdio, com um colchonete azul dobrado no chão.",
+    en: "Wooden wall bars on the studio's blue-grey wall, with a folded blue mat on the floor.",
   },
   reformer: {
-    pt: "Carrinho do Reformer com as alças de couro em repouso, visto de perto.",
-    en: "The Reformer carriage with its leather straps at rest, seen up close.",
+    pt: "Reformer de madeira com o carrinho azul, as alças de couro em repouso e as molas à mostra.",
+    en: "A wooden Reformer with its blue carriage, leather straps at rest and springs in view.",
   },
 };
 

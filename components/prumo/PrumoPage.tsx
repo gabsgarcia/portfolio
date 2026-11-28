@@ -140,7 +140,7 @@ export function PrumoPage({ lang }: { lang: Lang }) {
               <p key={p}>{p}</p>
             ))}
           </div>
-          <Photo name="mola" lang={lang} sizes="(min-width: 900px) 30vw, 90vw" className="pr-photo--a" />
+          <Photo name="espaldar" lang={lang} sizes="(min-width: 900px) 30vw, 90vw" className="pr-photo--a" />
           <Photo name="reformer" lang={lang} sizes="(min-width: 900px) 24vw, 70vw" className="pr-photo--b" />
         </section>
 

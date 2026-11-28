@@ -80,7 +80,7 @@ type Copy = {
   facts: string[];
   ctaBook: string;
   ctaAsk: string;
-  plate: { caption: string; labels: { c7: string; t12: string; l5: string; line: string } };
+  plate: { caption: string; labels: { ear: string; spine: string; hip: string; line: string } };
   forTitle: string;
   forLead: string;
   forItems: { name: string; text: string }[];
@@ -157,8 +157,13 @@ export const copy: Record<Lang, Copy> = {
     ctaBook: "Agendar minha avaliação",
     ctaAsk: "Tirar uma dúvida",
     plate: {
-      caption: "Prancha 1. A coluna vista de lado, com o fio de prumo como referência de alinhamento.",
-      labels: { c7: "C7, a vértebra que dá para sentir na nuca", t12: "T12", l5: "L5, onde mora a maioria das dores lombares", line: "fio de prumo" },
+      caption: "Prancha 1. O corpo visto de lado, com o fio de prumo como referência de alinhamento.",
+      labels: {
+        ear: "A orelha fica sobre o ombro, sem a cabeça projetada para a frente.",
+        spine: "A coluna mantém as curvas naturais: alinhar não é ficar reto.",
+        hip: "O quadril fica sobre o tornozelo, e o peso desce pelo fio de prumo.",
+        line: "fio de prumo",
+      },
     },
     forTitle: "Para quem é",
     forLead: "A maioria das pessoas chega aqui por causa de uma dor ou de uma recomendação médica, e com algum receio. Faz sentido.",
@@ -178,7 +183,7 @@ export const copy: Record<Lang, Copy> = {
       { name: "O seu plano", text: "Vocês combinam quantas vezes por semana, os objetivos para os primeiros meses e o horário da turma.", time: "5 min" },
     ],
     stepsWear: { title: "O que vestir", text: "Roupa confortável que deixe ver o movimento, como legging e camiseta. As aulas são de meia ou descalço; temos meias antiderrapantes à venda se você esquecer." },
-    stepsSpineLabel: "A coluna se alinha a cada passo",
+    stepsSpineLabel: "O corpo volta para a linha a cada passo",
     mythsTitle: "O que costumam nos perguntar",
     mythsLead: "Algumas ideias sobre pilates afastam justamente quem mais se beneficiaria dele.",
     myths: [
@@ -269,8 +274,13 @@ export const copy: Record<Lang, Copy> = {
     ctaBook: "Book my assessment",
     ctaAsk: "Ask a question",
     plate: {
-      caption: "Plate 1. The spine seen from the side, with the plumb line as the reference for alignment.",
-      labels: { c7: "C7, the bone you can feel at the base of the neck", t12: "T12", l5: "L5, home of most lower back pain", line: "plumb line" },
+      caption: "Plate 1. The body seen from the side, with the plumb line as the reference for alignment.",
+      labels: {
+        ear: "The ear sits over the shoulder, with the head not pushed forward.",
+        spine: "The spine keeps its natural curves: aligned is not straight.",
+        hip: "The hip sits over the ankle, and the weight goes down the plumb line.",
+        line: "plumb line",
+      },
     },
     forTitle: "Who it's for",
     forLead: "Most people come here because of pain or a doctor's advice, and a little afraid. That makes sense.",
@@ -290,7 +300,7 @@ export const copy: Record<Lang, Copy> = {
       { name: "Your plan", text: "Together you agree how many times a week, goals for the first months and your class time.", time: "5 min" },
     ],
     stepsWear: { title: "What to wear", text: "Comfortable clothes that show how you move, like leggings and a T-shirt. Classes are in socks or barefoot; we sell grip socks if you forget yours." },
-    stepsSpineLabel: "The spine lines up with each step",
+    stepsSpineLabel: "The body comes back to the line with each step",
     mythsTitle: "What people often ask us",
     mythsLead: "A few ideas about pilates keep away exactly the people who would gain the most from it.",
     myths: [

@@ -1,17 +1,17 @@
 "use client";
 
-// The steps of the first class, with a spine beside them that straightens a little more
-// at each step. It explains the promise of the studio (re-teaching the body) instead of
-// decorating. With "reduce motion" on, the spine shows aligned and nothing moves.
+// The steps of the first class, with a person beside them who straightens up as the
+// visitor scrolls through the list. The pose follows the scroll continuously, so every
+// bit of reading moves it. With "reduce motion" on, the person stands aligned and still.
 
 import { useEffect, useRef, useState } from "react";
-import { Spine } from "./Spine";
+import { FLOOR, LINE_X, Posture } from "./Posture";
 
 type Step = { name: string; text: string; time: string };
 
 export function StepsSpine({ steps, label }: { steps: Step[]; label: string }) {
   const list = useRef<HTMLOListElement>(null);
-  const [active, setActive] = useState(-1);
+  const [progress, setProgress] = useState(0);
   const [still, setStill] = useState(false);
 
   useEffect(() => {
@@ -19,32 +19,39 @@ export function StepsSpine({ steps, label }: { steps: Step[]; label: string }) {
     const sync = () => setStill(media.matches);
     sync();
     media.addEventListener("change", sync);
-    const items = [...(list.current?.querySelectorAll("li") ?? [])];
-    // A step counts as read once it crosses the middle of the screen.
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const i = items.indexOf(e.target as HTMLLIElement);
-          if (e.isIntersecting) setActive((a) => Math.max(a, i));
-          else if (e.boundingClientRect.top > 0) setActive((a) => (a >= i ? i - 1 : a));
-        }
-      },
-      { rootMargin: "0px 0px -50% 0px" },
-    );
-    items.forEach((el) => io.observe(el));
+    let frame = 0;
+    // How far the middle of the screen has travelled down the list: 0 at its top, 1 at its bottom.
+    const measure = () => {
+      frame = 0;
+      const el = list.current;
+      if (!el) return;
+      const box = el.getBoundingClientRect();
+      const mid = window.innerHeight * 0.55;
+      setProgress(Math.min(1, Math.max(0, (mid - box.top) / box.height)));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      io.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       media.removeEventListener("change", sync);
     };
   }, []);
 
-  const pose = still ? 1 : (active + 1) / steps.length;
+  const pose = still ? 1 : progress;
+  // A step is marked as read once the middle of the screen reaches it.
+  const read = still ? steps.length : Math.ceil(progress * steps.length);
 
   return (
     <div className="pr-steps-grid">
       <ol className="pr-steps" ref={list}>
         {steps.map((s, i) => (
-          <li key={s.name} className={i <= active ? "is-read" : undefined}>
+          <li key={s.name} className={i < read ? "is-read" : undefined}>
             <span className="pr-step-n" aria-hidden="true">
               {i + 1}
             </span>
@@ -58,9 +65,9 @@ export function StepsSpine({ steps, label }: { steps: Step[]; label: string }) {
         ))}
       </ol>
       <figure className="pr-steps-figure" aria-hidden="true">
-        <svg viewBox="40 0 220 600">
-          <line className="pr-steps-line" x1="146" y1="8" x2="146" y2="592" />
-          <Spine pose={pose} className="pr-spine" animate={!still} />
+        <svg viewBox="60 0 200 640">
+          <line className="pr-steps-line" x1={LINE_X} y1="4" x2={LINE_X} y2={FLOOR + 16} />
+          <Posture pose={pose} />
         </svg>
         <figcaption>{label}</figcaption>
       </figure>

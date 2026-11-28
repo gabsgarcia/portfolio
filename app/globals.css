@@ -467,10 +467,13 @@ h3 {
   color: #1c2232;
 }
 .prumo-cv-spine { height: clamp(160px, 24vw, 230px); width: auto; overflow: visible; }
-.prumo-cv-spine .pr-vertebra rect,
-.prumo-cv-spine .pr-vertebra path { fill: #f6f4ee; stroke: #1f3a6e; stroke-width: 2.4; }
-.prumo-cv-spine .pr-vertebra rect + path,
-.prumo-cv-spine .pr-vertebra path + path { fill: none; }
+.prumo-cv-spine .pr-person-limb,
+.prumo-cv-spine .pr-person-arm { fill: none; stroke: #1f3a6e; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.prumo-cv-spine .pr-person-arm { stroke-opacity: 0.5; }
+.prumo-cv-spine .pr-person-ticks,
+.prumo-cv-spine .pr-person-nose { fill: none; stroke: #1f3a6e; stroke-width: 3; stroke-linecap: round; }
+.prumo-cv-spine .pr-person-head,
+.prumo-cv-spine .pr-person-joint { fill: #f6f4ee; stroke: #1f3a6e; stroke-width: 6; }
 .prumo-cv-line { stroke: #a3412a; stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
 .prumo-cv-chat { display: grid; gap: 8px; max-width: 20rem; font-size: 0.85rem; line-height: 1.35; }
 .prumo-cv-name { font-weight: 700; color: #1f3a6e; font-size: 1.4rem; letter-spacing: -0.02em; }

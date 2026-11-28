@@ -9,7 +9,15 @@ import { FLOOR, LINE_X, Posture } from "./Posture";
 
 type Step = { name: string; text: string; time: string };
 
-export function StepsSpine({ steps, label }: { steps: Step[]; label: string }) {
+export function StepsSpine({
+  steps,
+  label,
+  children,
+}: {
+  steps: Step[];
+  label: string;
+  children?: React.ReactNode;
+}) {
   const list = useRef<HTMLOListElement>(null);
   const [progress, setProgress] = useState(0);
   const [still, setStill] = useState(false);
@@ -49,24 +57,33 @@ export function StepsSpine({ steps, label }: { steps: Step[]; label: string }) {
 
   return (
     <div className="pr-steps-grid">
-      <ol className="pr-steps" ref={list}>
-        {steps.map((s, i) => (
-          <li key={s.name} className={i < read ? "is-read" : undefined}>
-            <span className="pr-step-n" aria-hidden="true">
-              {i + 1}
-            </span>
-            <div>
-              <h3>
-                {s.name} <span className="pr-step-time">{s.time}</span>
-              </h3>
-              <p>{s.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <div className="pr-steps-col">
+        <ol className="pr-steps" ref={list}>
+          {steps.map((s, i) => (
+            <li key={s.name} className={i < read ? "is-read" : undefined}>
+              <span className="pr-step-n" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div>
+                <h3>
+                  {s.name} <span className="pr-step-time">{s.time}</span>
+                </h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {children}
+      </div>
       <figure className="pr-steps-figure" aria-hidden="true">
         <svg viewBox="60 0 200 640">
-          <line className="pr-steps-line" x1={LINE_X} y1="4" x2={LINE_X} y2={FLOOR + 16} />
+          <line
+            className="pr-steps-line"
+            x1={LINE_X}
+            y1="4"
+            x2={LINE_X}
+            y2={FLOOR + 16}
+          />
           <Posture pose={pose} />
         </svg>
         <figcaption>{label}</figcaption>

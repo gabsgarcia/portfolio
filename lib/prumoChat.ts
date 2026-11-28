@@ -53,6 +53,7 @@ export async function loadKnowledge(): Promise<KnowledgeEntry[]> {
   if (!client) return localKnowledge;
   if (cached && Date.now() - cached.at < 5 * 60_000) return cached.entries;
   const { data, error } = await client.from("prumo_knowledge").select("topic, question, answer").order("position");
+  if (error) console.error("prumo_knowledge failed:", error.message);
   if (error || !data?.length) return localKnowledge;
   cached = { at: Date.now(), entries: data };
   return data;
@@ -75,20 +76,22 @@ const memory = new Map<string, number>();
  */
 export async function takeQuestion(visitor: string, day: string): Promise<number> {
   const client = db();
-  if (!client) {
-    const all = (memory.get(`all:${day}`) ?? 0) + 1;
-    const mine = (memory.get(`${visitor}:${day}`) ?? 0) + 1;
-    if (all > ALL_VISITORS_DAILY || mine > PER_VISITOR_DAILY) return -1;
-    memory.set(`all:${day}`, all);
-    memory.set(`${visitor}:${day}`, mine);
-    return PER_VISITOR_DAILY - mine;
+  if (client) {
+    const { data, error } = await client.rpc("prumo_take_question", {
+      p_visitor: visitor,
+      p_day: day,
+      p_limit: PER_VISITOR_DAILY,
+      p_all_limit: ALL_VISITORS_DAILY,
+    });
+    if (!error) return data as number;
+    // Supabase is only the counter: if it fails, keep the chat working with the
+    // in-memory count and leave the reason in the server logs.
+    console.error("prumo_take_question failed:", error.message);
   }
-  const { data, error } = await client.rpc("prumo_take_question", {
-    p_visitor: visitor,
-    p_day: day,
-    p_limit: PER_VISITOR_DAILY,
-    p_all_limit: ALL_VISITORS_DAILY,
-  });
-  if (error) throw error;
-  return data as number;
+  const all = (memory.get(`all:${day}`) ?? 0) + 1;
+  const mine = (memory.get(`${visitor}:${day}`) ?? 0) + 1;
+  if (all > ALL_VISITORS_DAILY || mine > PER_VISITOR_DAILY) return -1;
+  memory.set(`all:${day}`, all);
+  memory.set(`${visitor}:${day}`, mine);
+  return PER_VISITOR_DAILY - mine;
 }

@@ -9,7 +9,7 @@ export const viewport = { themeColor: "#ebe9e3" };
 
 export default function PrumoLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={prumoFontVars}>
+    <html data-scroll-behavior="smooth" lang="en" className={prumoFontVars}>
       <body style={{ margin: 0, background: "#ebe9e3" }}>{children}</body>
     </html>
   );

@@ -297,8 +297,10 @@ h3 {
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
+/* On phones the nav keeps only the Lab (no other way to reach it there), the language
+   and the theme. Contact lives in the floating bar, and the home scrolls to the rest. */
 @media (max-width: 600px) {
-  .site-header nav a:not(.lang-switch):not(:last-of-type) { display: none; }
+  .site-header nav a:not(.lang-switch):not(.nav-lab) { display: none; }
 }
 
 /* Hero */
@@ -876,9 +878,12 @@ h3 {
 .case-hero .tag { display: block; width: max-content; margin-bottom: var(--space-4); }
 
 .case-title {
-  font: 800 clamp(56px, 10vw, 128px)/0.9 var(--font-display), sans-serif;
+  /* Sized by the screen so a one-word name like RONGALONG fits a 320px phone;
+     overflow-wrap is the safety net for a longer title. */
+  font: 800 clamp(36px, 13vw, 128px)/0.9 var(--font-display), sans-serif;
   letter-spacing: -0.04em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .case-lead {

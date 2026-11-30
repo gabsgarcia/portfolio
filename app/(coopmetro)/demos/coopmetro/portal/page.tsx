@@ -7,6 +7,8 @@ import { Portal } from "@/components/coopmetro/Portal";
 export const metadata: Metadata = {
   title: "Coopmetro · conceito do portal do cooperado (não oficial)",
   description: "Proposta de portal do cooperado no mesmo visual do novo site. Demonstração, não é o portal oficial.",
+  openGraph: { title: "Coopmetro · conceito do portal do cooperado", description: "Proposta de portal do cooperado no mesmo visual do novo site. Conceito, não é o portal oficial.", type: "website", locale: "pt_BR" },
+  twitter: { card: "summary_large_image" },
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
 

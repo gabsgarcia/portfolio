@@ -1,10 +1,12 @@
 "use client";
 
-// The assistant on the Coopmetro concept. It sits open in the hero (no hidden launcher):
-// answers from the cooperative's own public information and always leaves a next step,
-// either a section of this page or a person at the central.
+// The assistant on the Coopmetro concept. It starts open in the hero, can be closed, and
+// stays at hand: once the hero scrolls away, a button in the corner opens it as a floating
+// panel. It answers from the cooperative's own public information and always leaves a
+// next step, either a section of this page or a person at the central.
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { openContact } from "./Live";
 
 type Msg = { role: "user" | "assistant"; content: string; error?: boolean; done?: boolean };
 
@@ -35,10 +37,16 @@ function readAnswer(raw: string) {
 }
 
 export function Assistant() {
+  const slot = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  const launcher = useRef<HTMLButtonElement>(null);
+  const [inHero, setInHero] = useState(true);
+  const [closed, setClosed] = useState(false);
+  const [floatOpen, setFloatOpen] = useState(false);
+  const [slotHeight, setSlotHeight] = useState<number | undefined>(undefined);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
-  const [note, setNote] = useState<number | null>(null);
   const abort = useRef<AbortController | null>(null);
   const field = useRef<HTMLTextAreaElement>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -46,7 +54,38 @@ export function Assistant() {
   useEffect(() => {
     const el = log.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [msgs, note]);
+  }, [msgs]);
+
+  // Is the hero spot on screen? Inside it the panel sits in the page; outside, it floats.
+  useEffect(() => {
+    const el = slot.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      setInHero(e.isIntersecting);
+      if (e.isIntersecting) setFloatOpen(false);
+    }, { rootMargin: "-80px 0px 0px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const inline = inHero && !closed;
+  const floating = !inline && floatOpen;
+
+  // Keep the hero spot the same height when the panel leaves it, so the page doesn't jump.
+  useLayoutEffect(() => {
+    if (inline && panel.current) setSlotHeight(panel.current.offsetHeight);
+  }, [inline, msgs]);
+
+  const close = () => {
+    if (floating) setFloatOpen(false);
+    else setClosed(true);
+    requestAnimationFrame(() => launcher.current?.focus());
+  };
+  const reopen = () => {
+    if (inHero) setClosed(false);
+    else setFloatOpen(true);
+    requestAnimationFrame(() => field.current?.focus());
+  };
 
   const fit = useCallback(() => {
     const el = field.current;
@@ -62,7 +101,6 @@ export function Assistant() {
       const history: Msg[] = [...msgs.filter((m) => !m.error), { role: "user", content: question }];
       setMsgs([...history, { role: "assistant", content: "" }]);
       setInput("");
-      setNote(null);
       requestAnimationFrame(fit);
       setBusy(true);
       const controller = new AbortController();
@@ -108,14 +146,29 @@ export function Assistant() {
     [busy, msgs, fit],
   );
 
+  const shown = inline || floating;
+
   return (
-    <section className="cm-chat" aria-labelledby="cm-chat-title">
+    <div className="cm-chat-slot" ref={slot} style={!inline && inHero ? undefined : !inline ? { height: slotHeight } : undefined}>
+    <section
+      ref={panel}
+      id="cm-chat"
+      className={`cm-chat${floating ? " is-floating" : ""}`}
+      aria-labelledby="cm-chat-title"
+      hidden={!shown}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") close();
+      }}
+    >
       <header className="cm-chat-head">
         <span className="cm-chat-dot" aria-hidden="true" />
         <div>
           <h2 id="cm-chat-title">Assistente Coopmetro</h2>
           <p>Responde com as informações oficiais da cooperativa</p>
         </div>
+        <button type="button" className="cm-close" onClick={close} aria-label="Fechar o assistente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
       </header>
 
       <div className="cm-chat-log" ref={log} aria-live="polite" aria-busy={busy}>
@@ -146,14 +199,9 @@ export function Assistant() {
                       {next.label}
                     </a>
                   ) : (
-                    <button type="button" className="cm-btn cm-btn--small cm-btn--line" onClick={() => setNote(i)}>
+                    <button type="button" className="cm-btn cm-btn--small cm-btn--line" onClick={() => openContact("central")}>
                       {next.label}
                     </button>
-                  )}
-                  {note === i && (
-                    <p className="cm-note" role="status">
-                      No site real, este botão abre o WhatsApp da central com a conversa resumida. Neste conceito ele não envia nada.
-                    </p>
                   )}
                 </div>
               )}
@@ -202,5 +250,12 @@ export function Assistant() {
       </form>
       <p className="cm-chat-foot">Demonstração com IA. Para cotas, valores e prazos, a central confirma.</p>
     </section>
+    {!shown && (
+      <button ref={launcher} type="button" className="cm-launch" aria-controls="cm-chat" aria-expanded={false} onClick={reopen}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z" /></svg>
+        Tirar uma dúvida
+      </button>
+    )}
+    </div>
   );
 }

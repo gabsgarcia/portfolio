@@ -3,6 +3,7 @@
 // hides those three paths. Everything else stays calm.
 
 import { Assistant } from "./Assistant";
+import { ContactButton, ContactPanel, DemoLink, Toaster } from "./Live";
 import { news, officialSite } from "@/content/coopmetro";
 
 const PORTFOLIO = "https://portfolio-gabigarcia.vercel.app";
@@ -49,10 +50,10 @@ const services = [
 ];
 
 const memberLinks = [
-  { title: "Meu portal", text: "Área do cooperado e do colaborador" },
-  { title: "Pontos de apoio", text: "Onde parar e ser atendido na estrada" },
-  { title: "Postos de abastecimento", text: "Postos com desconto para cooperados" },
-  { title: "CoopNews", text: "O informativo mensal da cooperativa" },
+  { title: "Meu portal", text: "Área do cooperado e do colaborador", demo: "No site real, abre o portal do cooperado." },
+  { title: "Pontos de apoio", text: "Onde parar e ser atendido na estrada", demo: "No site real, abre a lista de pontos de apoio com mapa." },
+  { title: "Postos de abastecimento", text: "Postos com desconto para cooperados", demo: "No site real, abre a lista de postos conveniados." },
+  { title: "CoopNews", text: "O informativo mensal da cooperativa", demo: "No site real, abre a edição mais recente do CoopNews." },
 ];
 
 export function CoopPage() {
@@ -69,9 +70,9 @@ export function CoopPage() {
           <a href="#empresas">Serviços</a>
           <a href="#cooperar">Benefícios</a>
           <a href="#noticias">Notícias</a>
-          <a className="cm-portal" href="#cooperado">
+          <DemoLink className="cm-portal" message="No site real, abre o portal do cooperado e do colaborador.">
             Meu portal
-          </a>
+          </DemoLink>
         </nav>
       </header>
 
@@ -130,9 +131,9 @@ export function CoopPage() {
               <li>A equipe da Coopmetro entra em contato e confere a documentação.</li>
               <li>Com tudo certo, você começa a rodar como cooperado.</li>
             </ol>
-            <a className="cm-btn" href={`${officialSite}quero-me-cooperar/`}>
-              Fazer meu pré-cadastro
-            </a>
+            <ContactButton kind="cooperar" className="cm-btn">
+              Quero me cooperar
+            </ContactButton>
           </div>
         </section>
 
@@ -146,9 +147,9 @@ export function CoopPage() {
               <li key={s}>{s}</li>
             ))}
           </ul>
-          <a className="cm-btn cm-btn--sun" href={`${officialSite}seja-nosso-cliente`}>
+          <ContactButton kind="cotacao" className="cm-btn cm-btn--sun">
             Pedir uma cotação
-          </a>
+          </ContactButton>
         </section>
 
         <section className="cm-section" id="cooperado">
@@ -158,13 +159,13 @@ export function CoopPage() {
           <ul className="cm-links">
             {memberLinks.map((l) => (
               <li key={l.title}>
-                <a href={officialSite}>
+                <DemoLink message={l.demo}>
                   <span>
                     {l.title}
                     <small>{l.text}</small>
                   </span>
                   <Arrow />
-                </a>
+                </DemoLink>
               </li>
             ))}
           </ul>
@@ -178,7 +179,7 @@ export function CoopPage() {
             {news.map((n) => (
               <li key={n.title}>
                 <time>{n.date}</time>
-                <a href={`${officialSite}noticias/`}>{n.title}</a>
+                <DemoLink message="No site real, abre a notícia completa.">{n.title}</DemoLink>
               </li>
             ))}
           </ul>
@@ -201,6 +202,8 @@ export function CoopPage() {
           pertencem à Coopmetro e foram tirados do <a href={officialSite}>site oficial</a> em 30/11/2026.
         </p>
       </footer>
+      <ContactPanel />
+      <Toaster />
     </div>
   );
 }

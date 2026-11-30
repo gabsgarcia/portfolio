@@ -16,7 +16,7 @@ function Arrow() {
 }
 
 const exits = [
-  { href: "#cooperar", title: "Sou caminhoneiro, quero me cooperar", note: "Benefícios, PAV e pré-cadastro" },
+  { href: "#cooperar", title: "Sou transportador, quero me cooperar", note: "Benefícios, PAV e pré-cadastro" },
   { href: "#empresas", title: "Preciso transportar uma carga", note: "Serviços e cotação com o comercial" },
   { href: "#cooperado", title: "Já sou cooperado", note: "Portal, pontos de apoio e postos" },
 ];
@@ -75,7 +75,7 @@ export function CoopPage() {
         <section className="cm-section cm-about" id="quem-somos">
           <div className="cm-about-text">
             <p className="cm-kicker">Quem somos</p>
-            <h2>A maior cooperativa de transporte do Brasil começou com 22 caminhoneiros.</h2>
+            <h2>A maior cooperativa de transporte do Brasil começou com 22 transportadores.</h2>
             <p>
               Em 1999, 22 transportadores de Belo Horizonte se uniram para trabalhar sem atravessador. Deu certo: hoje são mais de 5.000 famílias
               rodando juntas, donas do próprio negócio.
@@ -100,9 +100,9 @@ export function CoopPage() {
         <section className="cm-section" id="cooperar">
           <div className="cm-head cm-head--cta">
             <div>
-              <p className="cm-kicker">Para caminhoneiros</p>
+              <p className="cm-kicker">Para transportadores</p>
               <h2>Seja um cooperado</h2>
-              <p>Aqui o caminhoneiro é dono do negócio junto com os outros cooperados. A cooperativa negocia em grupo e devolve em estrutura.</p>
+              <p>Aqui o transportador é dono do negócio junto com os outros cooperados. A cooperativa negocia em grupo e devolve em estrutura.</p>
             </div>
             <ContactButton kind="cooperar" className="cm-btn">
               Quero me cooperar
@@ -119,7 +119,7 @@ export function CoopPage() {
           <div className="cm-steps">
             <h3>Como entrar</h3>
             <ol>
-              <li>Faça o pré-cadastro com os dados da sua CNH e do caminhão.</li>
+              <li>Faça o pré-cadastro com os dados da sua CNH e do veículo.</li>
               <li>A equipe da Coopmetro entra em contato e confere a documentação.</li>
               <li>Com tudo certo, você começa a rodar como cooperado.</li>
             </ol>

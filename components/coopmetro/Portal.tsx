@@ -52,7 +52,7 @@ const shortcuts = [
   { title: "Extrato e repasses", note: "No portal real, abre o extrato completo do cooperado." },
   { title: "Meus documentos", note: "No portal real, abre CNH, CRLV e contratos para baixar." },
   { title: "Postos com desconto", note: "No portal real, abre o mapa de postos conveniados perto de você." },
-  { title: "PAV, renovação de frota", note: "No portal real, abre a simulação do PAV para o seu caminhão." },
+  { title: "PAV, renovação de frota", note: "No portal real, abre a simulação do PAV para o seu veículo." },
 ];
 
 export function Portal() {
@@ -215,7 +215,7 @@ function Home({ name, onLeave }: { name: string; onLeave: () => void }) {
           <h2 id="cm-docs">Documentos</h2>
           <ul className="cm-docs">
             <li>
-              CRLV do caminhão <em data-s="Em dia">Em dia</em>
+              CRLV do veículo <em data-s="Em dia">Em dia</em>
             </li>
             <li>
               CNH <em data-s="Vence logo">Vence em 40 dias</em>

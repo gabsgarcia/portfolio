@@ -50,7 +50,7 @@ const rules: Record<string, Rule> = {
     return null;
   },
   uf: (v) => (!v ? "Escolha o estado." : null),
-  veiculo: (v) => (!v ? "Escolha o tipo de caminhão." : null),
+  veiculo: (v) => (!v ? "Escolha o tipo de veículo." : null),
   carga: (v) => (!v ? "Escolha o tipo de carga." : null),
   origem: (v) => (v.trim().length < 3 ? "Escreva a cidade de origem." : null),
   destino: (v) => (v.trim().length < 3 ? "Escreva a cidade de destino." : null),
@@ -156,7 +156,7 @@ export function ContactForm({ kind, onSent, onBack }: { kind: ContactKind; onSen
             </label>
             {select("uf", "Estado", UFS)}
           </div>
-          {select("veiculo", "Tipo de caminhão", ["Caminhão 3/4", "Toco", "Truck", "Bitruck"])}
+          {select("veiculo", "Tipo de veículo", ["Caminhão 3/4", "Toco", "Truck", "Bitruck"])}
           {select("carga", "Tipo de carga", ["Seca", "Refrigerada", "Tanque"])}
         </>
       )}

@@ -195,3 +195,11 @@
 /* The header stays at hand while scrolling or after a menu jump. */
 .cm-top { position: sticky; top: 0; z-index: 30; box-shadow: 0 1px 0 var(--line); }
 .cm section[id], .cm main [id] { scroll-margin-top: 96px; }
+
+/* Field checks */
+.cm-err { display: flex; gap: 6px; align-items: flex-start; font-size: 14px; font-weight: 600; color: #a3341f; }
+.cm-err::before { content: "!"; flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: #a3341f; color: #fff; font-size: 12px; font-weight: 900; }
+.cm-form [aria-invalid="true"] { border-color: #a3341f; box-shadow: 0 0 0 1px #a3341f; }
+.cm-form-row { align-items: start; }
+.cm-form-row--city { grid-template-columns: 1fr 104px; }
+@media (max-width: 420px) { .cm-form-row--city { grid-template-columns: 1fr 104px; } }

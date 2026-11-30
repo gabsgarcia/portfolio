@@ -5,6 +5,7 @@
 // the portal and the forms. Each one says so, next to the button that was pressed.
 
 import { useEffect, useId, useRef, useState } from "react";
+import { ContactForm } from "./ContactForm";
 
 /* ---------- Demo note, next to the button ---------- */
 
@@ -161,98 +162,7 @@ export function ContactPanel() {
           </>
         )}
 
-        {step === "form" && (
-          <form
-            className="cm-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (e.currentTarget.querySelector<HTMLInputElement>("[name=site]")?.value) return; // honeypot
-              setStep("sent");
-            }}
-          >
-            <label>
-              Nome
-              <input name="nome" autoComplete="name" required />
-            </label>
-            {kind === "cotacao" && (
-              <label>
-                Empresa
-                <input name="empresa" autoComplete="organization" required />
-              </label>
-            )}
-            <label>
-              Telefone ou WhatsApp
-              <input name="telefone" type="tel" autoComplete="tel" inputMode="tel" required />
-            </label>
-            {kind === "cooperar" && (
-              <>
-                <label>
-                  Cidade e estado
-                  <input name="cidade" autoComplete="address-level2" required />
-                </label>
-                <label>
-                  Tipo de caminhão
-                  <select name="veiculo" required defaultValue="">
-                    <option value="" disabled>Escolha</option>
-                    <option>Caminhão 3/4</option>
-                    <option>Toco</option>
-                    <option>Truck</option>
-                    <option>Bitruck</option>
-                  </select>
-                </label>
-                <label>
-                  Tipo de carga
-                  <select name="carga" required defaultValue="">
-                    <option value="" disabled>Escolha</option>
-                    <option>Seca</option>
-                    <option>Refrigerada</option>
-                    <option>Tanque</option>
-                  </select>
-                </label>
-              </>
-            )}
-            {kind === "cotacao" && (
-              <>
-                <div className="cm-form-row">
-                  <label>
-                    Origem
-                    <input name="origem" placeholder="Cidade, UF" required />
-                  </label>
-                  <label>
-                    Destino
-                    <input name="destino" placeholder="Cidade, UF" required />
-                  </label>
-                </div>
-                <label>
-                  Tipo de carga
-                  <select name="carga" required defaultValue="">
-                    <option value="" disabled>Escolha</option>
-                    <option>Carga seca</option>
-                    <option>Carga refrigerada</option>
-                    <option>E-commerce</option>
-                    <option>Leite in natura</option>
-                    <option>Outra</option>
-                  </select>
-                </label>
-              </>
-            )}
-            {kind === "central" && (
-              <label>
-                Mensagem
-                <textarea name="mensagem" rows={3} required />
-              </label>
-            )}
-            <label className="cm-hp" aria-hidden="true">
-              Site
-              <input name="site" tabIndex={-1} autoComplete="off" />
-            </label>
-            <div className="cm-panel-choices">
-              <button type="submit" className="cm-btn">Enviar</button>
-              <button type="button" className="cm-btn cm-btn--line" onClick={() => setStep("choose")}>Voltar</button>
-            </div>
-            <p className="cm-panel-fine">Conceito de demonstração: nada é enviado nem guardado.</p>
-          </form>
-        )}
+        {step === "form" && <ContactForm kind={kind} onSent={() => setStep("sent")} onBack={() => setStep("choose")} />}
 
         {step === "sent" && (
           <>

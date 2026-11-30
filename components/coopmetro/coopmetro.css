@@ -260,3 +260,18 @@
 .cm-dash-news .cm-btn { justify-self: start; }
 @media (max-width: 900px) { .cm-dash { grid-template-columns: 1fr 1fr; } .cm-dash-trips, .cm-dash-pay, .cm-dash-news { grid-column: 1 / -1; } }
 @media (max-width: 600px) { .cm-dash { grid-template-columns: 1fr; } .cm-dash-trips li { flex-direction: column; align-items: flex-start; } }
+
+/* Panel buttons: one size everywhere. Choices stack full width; form actions split evenly. */
+.cm-panel-choices { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.cm-panel-choices .cm-btn { width: 100%; justify-content: center; text-align: center; }
+.cm-form .cm-panel-choices { grid-template-columns: 1fr 1fr; }
+/* Inputs never wider than their column, so nothing is cut on narrow phones */
+.cm-form input, .cm-form select, .cm-form textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+.cm-form label, .cm-form-row > * { min-width: 0; }
+.cm-form-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cm-form-row--city { grid-template-columns: minmax(0, 1fr) 112px; }
+@media (max-width: 420px) { .cm-form-row:not(.cm-form-row--city) { grid-template-columns: minmax(0, 1fr); } .cm-form-row--city { grid-template-columns: minmax(0, 1fr) 112px; } }
+/* Portal: same fix, and the card stays inside the screen */
+.cm-portal-in > * { min-width: 0; }
+@media (max-width: 860px) { .cm-portal-in { grid-template-columns: minmax(0, 1fr); } }
+.cm-pass { grid-template-columns: minmax(0, 1fr) auto; }

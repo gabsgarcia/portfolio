@@ -48,7 +48,8 @@
 .cm-sign small { display: block; font-size: 15px; font-weight: 400; opacity: .9; margin-top: 4px; }
 .cm-sign a:hover .cm-arrow { transform: translateX(4px); }
 .cm-sign .cm-arrow { width: 34px; height: 34px; flex: none; stroke: #fff; stroke-width: 3; fill: none; transition: transform .2s ease; }
-.cm-road { position: absolute; left: 0; right: 0; bottom: 24px; height: 6px; background: repeating-linear-gradient(90deg, var(--sun) 0 64px, transparent 64px 112px); }
+.cm-road { position: absolute; left: 0; right: 0; bottom: 24px; height: 6px; overflow: hidden; }
+.cm-road::before { content: ""; position: absolute; inset: 0 -448px 0 0; background: repeating-linear-gradient(90deg, var(--sun) 0 64px, transparent 64px 112px); }
 @media (max-width: 900px) { .cm-hero { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .cm-sign .cm-arrow { transition: none; } }
 
@@ -170,3 +171,26 @@
 @media (prefers-reduced-motion: reduce) { .cm-toast { animation: none; } }
 .cm-toast--inline { box-shadow: none; }
 .cm-toast--inline[hidden] { display: none; }
+
+/* The one orchestrated moment: on arrival, the lane markings run as if driving, and the
+   sign's three exits light up one after another, like a reflective sign catching headlights.
+   About two seconds, once, then everything rests. */
+.cm { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+.cm-sign a { position: relative; overflow: hidden; }
+.cm-sign a > * { animation: cm-light 700ms var(--ease-out) backwards; }
+.cm-sign a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%); transform: translateX(-110%); animation: cm-sheen 900ms var(--ease-out) backwards; pointer-events: none; }
+.cm-sign a:nth-child(1) > *, .cm-sign a:nth-child(1)::after { animation-delay: 350ms; }
+.cm-sign a:nth-child(2) > *, .cm-sign a:nth-child(2)::after { animation-delay: 560ms; }
+.cm-sign a:nth-child(3) > *, .cm-sign a:nth-child(3)::after { animation-delay: 820ms; }
+.cm-road::before { animation: cm-drive 1800ms var(--ease-out) both; }
+@keyframes cm-light { from { opacity: 0.12; } }
+@keyframes cm-sheen { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+@keyframes cm-drive { from { transform: translateX(0); } to { transform: translateX(-448px); } }
+@media (prefers-reduced-motion: reduce) {
+  .cm-sign a > *, .cm-sign a::after, .cm-road::before { animation: none; }
+  .cm-sign a::after { display: none; }
+}
+
+/* The header stays at hand while scrolling or after a menu jump. */
+.cm-top { position: sticky; top: 0; z-index: 30; box-shadow: 0 1px 0 var(--line); }
+.cm section[id], .cm main [id] { scroll-margin-top: 96px; }

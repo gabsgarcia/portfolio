@@ -77,7 +77,7 @@ export function CoopPage() {
             <p className="cm-kicker">Quem somos</p>
             <h2>A maior cooperativa de transporte do Brasil começou com 22 transportadores.</h2>
             <p>
-              Em 1999, 22 transportadores de Belo Horizonte se uniram para trabalhar sem atravessador. Deu certo: hoje são mais de 5.000 famílias
+              Em 1999, eles se uniram em Belo Horizonte para trabalhar sem atravessador. Deu certo: hoje são mais de 5.000 famílias
               rodando juntas, donas do próprio negócio.
             </p>
           </div>

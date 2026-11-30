@@ -19,7 +19,7 @@
   overflow-x: clip;
 }
 .cm *, .cm *::before, .cm *::after { box-sizing: border-box; }
-.cm h1, .cm h2, .cm h3, .cm p, .cm ul, .cm ol { margin: 0; padding: 0; }
+:where(.cm) :where(h1, h2, h3, p, ul, ol) { margin: 0; padding: 0; } /* zero specificity, so component classes win */
 .cm ul { list-style: none; }
 .cm a { color: inherit; }
 .cm :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
@@ -61,7 +61,7 @@
 .cm-chat-dot { width: 10px; height: 10px; border-radius: 50%; background: #2f9e44; margin-top: 6px; flex: none; }
 .cm-chat-log { flex: 1; overflow-y: auto; padding: 14px 16px; display: grid; gap: 10px; align-content: start; min-height: 200px; }
 .cm-msg { background: #f1f4f0; border-radius: 12px; padding: 10px 12px; max-width: 94%; display: grid; gap: 6px; }
-.cm-msg--you { justify-self: end; background: var(--petrol); color: #fff; }
+.cm-msg--you { justify-self: end; background: var(--petrol); color: #fff; border-radius: 12px; }
 .cm-msg--error { background: #fff4e0; }
 .cm-thinking { color: var(--muted); font-style: italic; }
 .cm-suggest { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -275,3 +275,4 @@
 .cm-portal-in > * { min-width: 0; }
 @media (max-width: 860px) { .cm-portal-in { grid-template-columns: minmax(0, 1fr); } }
 .cm-pass { grid-template-columns: minmax(0, 1fr) auto; }
+.cm-portal-hello h1:focus { outline: none; }

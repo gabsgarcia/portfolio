@@ -4,7 +4,7 @@
 // CPF for real (the check digits), then a home with what a cooperado looks for first.
 // Nothing leaves the browser: the "account" is a made-up cooperado with example numbers.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { news } from "@/content/coopmetro";
 import { ContactButton, demoNote } from "./Live";
 
@@ -57,7 +57,11 @@ const shortcuts = [
 
 export function Portal() {
   const [user, setUser] = useState<string | null>(null);
-  return user ? <Home name={user} onLeave={() => setUser(null)} /> : <SignIn onEnter={setUser} />;
+  const leave = () => {
+    setUser(null);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+  return user ? <Home name={user} onLeave={leave} /> : <SignIn onEnter={setUser} />;
 }
 
 function SignIn({ onEnter }: { onEnter: (name: string) => void }) {
@@ -175,12 +179,18 @@ function SignIn({ onEnter }: { onEnter: (name: string) => void }) {
 }
 
 function Home({ name, onLeave }: { name: string; onLeave: () => void }) {
+  const hello = useRef<HTMLHeadingElement>(null);
+  // Like a real sign-in: the member's home opens at the top, on their name.
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    hello.current?.focus({ preventScroll: true });
+  }, []);
   return (
     <div className="cm-portal-home">
       <div className="cm-portal-hello">
         <div>
           <p className="cm-kicker">Cooperado de exemplo</p>
-          <h1>Olá, {name}.</h1>
+          <h1 ref={hello} tabIndex={-1}>Olá, {name}.</h1>
         </div>
         <button type="button" className="cm-btn cm-btn--line cm-btn--small" onClick={onLeave}>
           Sair

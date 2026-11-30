@@ -15,20 +15,12 @@ function Arrow() {
   );
 }
 
-/** Stand-in for the official logo until the file from their brand folder is added. */
+/** The official horizontal logo, from the brand folder Coopmetro publishes. */
 function Logo() {
   return (
-    <a className="cm-logo" href="#topo" aria-label="Coopmetro, início">
-      <svg viewBox="0 0 30 38" aria-hidden="true">
-        <path d="M4 36C14 30 26 20 22 8c6 6 6 18-18 28z" fill="#f2c318" />
-        <circle cx="24" cy="5" r="4" fill="#f2c318" />
-        <path d="M12 6 5 24h5v6h3v-6h5z" fill="#0b6b3a" />
-        <path d="M8 14 2 28h4v5h2.5v-5H13z" fill="#1b8a3e" />
-      </svg>
-      <span>
-        <b>COOPMETRO</b>
-        <small>soluções em logística</small>
-      </span>
+    <a className="cm-logo" href="#topo">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/demos/coopmetro/logo-colorida.webp" width={177} height={52} alt="Coopmetro, soluções em logística" />
     </a>
   );
 }
@@ -195,6 +187,8 @@ export function CoopPage() {
 
       <footer className="cm-foot">
         <div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="cm-foot-logo" src="/demos/coopmetro/logo-branca.webp" width={177} height={52} alt="Coopmetro" />
           <p className="cm-foot-motto">O futuro da logística é coop.</p>
           <p>
             Av. Del Rey, 111, 3º andar, Alto Caiçaras, Belo Horizonte (MG)

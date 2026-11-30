@@ -4,25 +4,14 @@
 
 import { Assistant } from "./Assistant";
 import { ContactButton, ContactPanel, DemoLink, Toaster } from "./Live";
-import { news, officialSite } from "@/content/coopmetro";
-
-const PORTFOLIO = "https://portfolio-gabigarcia.vercel.app";
+import { coopPath, news } from "@/content/coopmetro";
+import { ConceptBar, CoopFooter, CoopHeader } from "./Chrome";
 
 function Arrow() {
   return (
     <svg className="cm-arrow" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 12h14M12 5l7 7-7 7" />
     </svg>
-  );
-}
-
-/** The official horizontal logo, from the brand folder Coopmetro publishes. */
-function Logo() {
-  return (
-    <a className="cm-logo" href="#topo">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/demos/coopmetro/logo-colorida.webp" width={177} height={52} alt="Coopmetro, soluções em logística" />
-    </a>
   );
 }
 
@@ -50,7 +39,7 @@ const services = [
 ];
 
 const memberLinks = [
-  { title: "Meu portal", text: "Área do cooperado e do colaborador", demo: "No site real, abre o portal do cooperado." },
+  { title: "Meu portal", text: "Área do cooperado e do colaborador", href: `${coopPath}/portal` },
   { title: "Pontos de apoio", text: "Onde parar e ser atendido na estrada", demo: "No site real, abre a lista de pontos de apoio com mapa." },
   { title: "Postos de abastecimento", text: "Postos com desconto para cooperados", demo: "No site real, abre a lista de postos conveniados." },
   { title: "CoopNews", text: "O informativo mensal da cooperativa", demo: "No site real, abre a edição mais recente do CoopNews." },
@@ -59,22 +48,9 @@ const memberLinks = [
 export function CoopPage() {
   return (
     <div className="cm" id="topo">
-      <p className="cm-concept">
-        Conceito de redesenho feito por <a href={PORTFOLIO}>Gabi Garcia</a>. Não é o site oficial da Coopmetro.
-      </p>
+      <ConceptBar />
 
-      <header className="cm-top">
-        <Logo />
-        <nav aria-label="Principal">
-          <a href="#quem-somos">Quem somos</a>
-          <a href="#empresas">Serviços</a>
-          <a href="#cooperar">Benefícios</a>
-          <a href="#noticias">Notícias</a>
-          <DemoLink className="cm-portal" message="No site real, abre o portal do cooperado e do colaborador.">
-            Meu portal
-          </DemoLink>
-        </nav>
-      </header>
+      <CoopHeader />
 
       <main>
         <section className="cm-hero">
@@ -96,25 +72,41 @@ export function CoopPage() {
           <div className="cm-road" aria-hidden="true" />
         </section>
 
-        <section className="cm-facts" id="quem-somos" aria-label="Quem somos">
-          <div>
-            <b>1999</b>
-            <p>22 transportadores se uniram em Belo Horizonte para competir no mercado sem intermediários.</p>
+        <section className="cm-section cm-about" id="quem-somos">
+          <div className="cm-about-text">
+            <p className="cm-kicker">Quem somos</p>
+            <h2>A maior cooperativa de transporte do Brasil começou com 22 caminhoneiros.</h2>
+            <p>
+              Em 1999, 22 transportadores de Belo Horizonte se uniram para trabalhar sem atravessador. Deu certo: hoje são mais de 5.000 famílias
+              rodando juntas, donas do próprio negócio.
+            </p>
           </div>
-          <div>
-            <b>5.000+</b>
-            <p>famílias fazem parte hoje desse movimento de ajuda mútua.</p>
-          </div>
-          <div>
-            <b>Brasil todo</b>
-            <p>atuação nacional, da sede em BH às filiais e pontos de apoio.</p>
-          </div>
+          <ul className="cm-facts">
+            <li>
+              <b>1999</b>
+              <span>o ano em que tudo começou, em BH</span>
+            </li>
+            <li>
+              <b>5.000+</b>
+              <span>famílias de cooperados</span>
+            </li>
+            <li>
+              <b>Brasil todo</b>
+              <span>da sede em BH às filiais e pontos de apoio</span>
+            </li>
+          </ul>
         </section>
 
         <section className="cm-section" id="cooperar">
-          <div className="cm-head">
-            <h2>Para quem quer se cooperar</h2>
-            <p>Na Coopmetro o caminhoneiro é dono do negócio junto com os outros cooperados. A cooperativa negocia em grupo e devolve em estrutura.</p>
+          <div className="cm-head cm-head--cta">
+            <div>
+              <p className="cm-kicker">Para caminhoneiros</p>
+              <h2>Seja um cooperado</h2>
+              <p>Aqui o caminhoneiro é dono do negócio junto com os outros cooperados. A cooperativa negocia em grupo e devolve em estrutura.</p>
+            </div>
+            <ContactButton kind="cooperar" className="cm-btn">
+              Quero me cooperar
+            </ContactButton>
           </div>
           <ul className="cm-benefits">
             {benefits.map((b) => (
@@ -131,8 +123,8 @@ export function CoopPage() {
               <li>A equipe da Coopmetro entra em contato e confere a documentação.</li>
               <li>Com tudo certo, você começa a rodar como cooperado.</li>
             </ol>
-            <ContactButton kind="cooperar" className="cm-btn">
-              Quero me cooperar
+            <ContactButton kind="cooperar" className="cm-btn cm-btn--line">
+              Fazer o pré-cadastro
             </ContactButton>
           </div>
         </section>
@@ -159,13 +151,23 @@ export function CoopPage() {
           <ul className="cm-links">
             {memberLinks.map((l) => (
               <li key={l.title}>
-                <DemoLink message={l.demo}>
-                  <span>
-                    {l.title}
-                    <small>{l.text}</small>
-                  </span>
-                  <Arrow />
-                </DemoLink>
+                {"href" in l ? (
+                  <a href={l.href}>
+                    <span>
+                      {l.title}
+                      <small>{l.text}</small>
+                    </span>
+                    <Arrow />
+                  </a>
+                ) : (
+                  <DemoLink message={l.demo}>
+                    <span>
+                      {l.title}
+                      <small>{l.text}</small>
+                    </span>
+                    <Arrow />
+                  </DemoLink>
+                )}
               </li>
             ))}
           </ul>
@@ -186,22 +188,7 @@ export function CoopPage() {
         </section>
       </main>
 
-      <footer className="cm-foot">
-        <div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="cm-foot-logo" src="/demos/coopmetro/logo-branca.webp" width={177} height={52} alt="Coopmetro" />
-          <p className="cm-foot-motto">O futuro da logística é coop.</p>
-          <p>
-            Av. Del Rey, 111, 3º andar, Alto Caiçaras, Belo Horizonte (MG)
-            <br />
-            (31) 3408-8300
-          </p>
-        </div>
-        <p className="cm-foot-credit">
-          Este é um conceito não oficial, feito por <a href={PORTFOLIO}>Gabi Garcia</a> para apresentar uma proposta à Coopmetro. Marca, textos e informações
-          pertencem à Coopmetro e foram tirados do <a href={officialSite}>site oficial</a> em 30/11/2026.
-        </p>
-      </footer>
+      <CoopFooter />
       <ContactPanel />
       <Toaster />
     </div>

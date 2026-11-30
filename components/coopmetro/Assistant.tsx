@@ -21,10 +21,11 @@ const ERRORS: Record<string, string> = {
   bad: "Não consegui ler sua pergunta. Tente escrever de novo.",
 };
 
-const NEXT: Record<string, { label: string; href?: string }> = {
+// Cooperar jumps to the steps on the page; a quote and the central open the contact panel.
+const NEXT: Record<string, { label: string; href?: string; panel?: "cotacao" | "central" }> = {
   cooperar: { label: "Ver como se cooperar", href: "#cooperar" },
-  cotacao: { label: "Pedir uma cotação", href: "#empresas" },
-  central: { label: "Falar com a central" },
+  cotacao: { label: "Pedir uma cotação", panel: "cotacao" },
+  central: { label: "Falar com a central", panel: "central" },
 };
 
 function readAnswer(raw: string) {
@@ -199,7 +200,11 @@ export function Assistant() {
                       {next.label}
                     </a>
                   ) : (
-                    <button type="button" className="cm-btn cm-btn--small cm-btn--line" onClick={() => openContact("central")}>
+                    <button
+                      type="button"
+                      className={next.panel === "central" ? "cm-btn cm-btn--small cm-btn--line" : "cm-btn cm-btn--small"}
+                      onClick={() => openContact(next.panel ?? "central")}
+                    >
                       {next.label}
                     </button>
                   )}

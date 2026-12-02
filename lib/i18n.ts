@@ -3,6 +3,17 @@ export type Lang = "pt" | "en";
 export const EMAIL = "gabriella.rv.garcia@gmail.com";
 export const LINKEDIN = "https://linkedin.com/in/gabriella-rv-garcia";
 export const GITHUB = "https://github.com/gabsgarcia";
+/** Work-only WhatsApp. Primary contact in Brazil; email comes first in English. */
+export const WHATSAPP = "5531981031426";
+export const WHATSAPP_DISPLAY = { pt: "(31) 98103-1426", en: "+55 31 98103-1426" } as const;
+
+export function whatsappHref(message: string) {
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+}
+
+export function mailHref(subject: string) {
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
+}
 
 /** Where each page lives in each language, so the language switch keeps you on the same page. */
 export function homePath(lang: Lang) {
@@ -64,7 +75,23 @@ export const dict = {
     contact: {
       title: "Tem um projeto em mente?",
       text: "Me conte o que você precisa. Respondo em português ou inglês.",
-      button: "Mandar um e-mail",
+      whatsapp: "Conversar no WhatsApp",
+      email: "Mandar um e-mail",
+    },
+    /** The contact pop-up every "talk to me" button opens. Messages arrive ready in WhatsApp. */
+    talk: {
+      title: "Vamos conversar",
+      text: "Escolha o jeito mais fácil para você. A mensagem já vai pronta, é só enviar.",
+      whatsapp: "Conversar no WhatsApp",
+      email: "Mandar um e-mail",
+      ready: "Mensagem pronta",
+      close: "Fechar",
+      message: "Oi, Gabi! Vi seu portfólio e quero conversar sobre um projeto.",
+      subject: "Contato pelo portfólio",
+      caseMessage: (title: string) => `Oi, Gabi! Vi o case ${title} no seu portfólio e quero conversar.`,
+      caseSubject: (title: string) => `Sobre o case ${title}`,
+      labMessage: "Oi, Gabi! Vi o Lab no seu portfólio e quero conversar.",
+      labCtaMessage: (want: string) => `Oi, Gabi! Vi o Lab no seu portfólio. ${want}.`,
     },
     avail: { long: "Disponível para freelas e vagas", short: "Disponível", button: "Conversar" },
     footer: "Feito com Next.js e revisado à mão.",
@@ -118,7 +145,22 @@ export const dict = {
     contact: {
       title: "Have a project in mind?",
       text: "Tell me what you need. I reply in English or Portuguese.",
-      button: "Send me an email",
+      whatsapp: "Message me on WhatsApp",
+      email: "Send me an email",
+    },
+    talk: {
+      title: "Let's talk",
+      text: "Pick whatever is easiest for you. The message is ready to send.",
+      whatsapp: "Message me on WhatsApp",
+      email: "Send me an email",
+      ready: "Ready-made message",
+      close: "Close",
+      message: "Hi Gabi! I saw your portfolio and I'd like to talk about a project.",
+      subject: "Hello from your portfolio",
+      caseMessage: (title: string) => `Hi Gabi! I read the ${title} case study on your portfolio and I'd like to talk.`,
+      caseSubject: (title: string) => `About the ${title} case study`,
+      labMessage: "Hi Gabi! I saw the Lab on your portfolio and I'd like to talk.",
+      labCtaMessage: (want: string) => `Hi Gabi! I saw the Lab on your portfolio. ${want}.`,
     },
     avail: { long: "Available for freelance and full-time roles", short: "Available", button: "Let's talk" },
     footer: "Built with Next.js and reviewed by hand.",

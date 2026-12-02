@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/CaseStudy";
 import { AvailabilityBar, Footer, Header } from "@/components/Chrome";
 import { getProject, projects } from "@/content/projects";
-import { projectPath } from "@/lib/i18n";
+import { dict, projectPath } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/meta";
 
 export function generateStaticParams() {
@@ -32,7 +32,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <Header lang="en" otherHref={projectPath("pt", slug)} />
       <CaseStudy project={project} lang="en" />
       <Footer lang="en" />
-      <AvailabilityBar lang="en" />
+      <AvailabilityBar
+        lang="en"
+        message={dict.en.talk.caseMessage(project.title)}
+        subject={dict.en.talk.caseSubject(project.title)}
+      />
     </>
   );
 }

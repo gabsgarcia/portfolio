@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AvailabilityBar, Footer, Header } from "@/components/Chrome";
 import { LabPage } from "@/components/lab/LabPage";
 import { labCopy } from "@/lib/lab";
+import { dict } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/meta";
 
 export const metadata: Metadata = pageMetadata({
@@ -18,7 +19,7 @@ export default function Page() {
       <Header lang="en" otherHref="/lab" />
       <LabPage lang="en" />
       <Footer lang="en" />
-      <AvailabilityBar lang="en" />
+      <AvailabilityBar lang="en" message={dict.en.talk.labMessage} />
     </>
   );
 }

@@ -1,10 +1,11 @@
 import { labCopy } from "@/lib/lab";
-import { EMAIL, type Lang } from "@/lib/i18n";
+import { dict, type Lang } from "@/lib/i18n";
+import { ContactButton } from "../Contact";
 import { CafeScroll } from "./CafeScroll";
 import { GemStage } from "./GemStage";
 import "./lab.css";
 
-function Notes({ id, e }: { id: string; e: (typeof labCopy)["pt"]["experiments"][number] }) {
+function Notes({ id, e, lang }: { id: string; e: (typeof labCopy)["pt"]["experiments"][number]; lang: Lang }) {
   return (
     <section id={id} className="band lab-notes" aria-labelledby={`${id}-title`}>
       <div className="wrap lab-notes__grid">
@@ -30,9 +31,14 @@ function Notes({ id, e }: { id: string; e: (typeof labCopy)["pt"]["experiments"]
           <aside className="lab-cta" aria-label={e.cta.title}>
             <p className="lab-cta__title">{e.cta.title}</p>
             <p className="lab-cta__text">{e.cta.text}</p>
-            <a className="btn btn--accent btn--sm" href={`mailto:${EMAIL}?subject=${encodeURIComponent(e.cta.subject)}`}>
+            <ContactButton
+              lang={lang}
+              className="btn btn--accent btn--sm"
+              message={dict[lang].talk.labCtaMessage(e.cta.subject)}
+              subject={e.cta.subject}
+            >
               {e.cta.button}
-            </a>
+            </ContactButton>
           </aside>
         </div>
       </div>
@@ -54,10 +60,10 @@ export function LabPage({ lang }: { lang: Lang }) {
       </section>
 
       <CafeScroll copy={t.cafe} />
-      <Notes id="lab-cafe-notes" e={cafe} />
+      <Notes id="lab-cafe-notes" e={cafe} lang={lang} />
 
       <GemStage copy={t.gem} />
-      <Notes id="lab-gem-notes" e={gem} />
+      <Notes id="lab-gem-notes" e={gem} lang={lang} />
     </main>
   );
 }

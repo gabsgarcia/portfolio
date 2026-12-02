@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { liveHref, projects } from "@/content/projects";
-import { dict, EMAIL, GITHUB, LINKEDIN, projectPath, type Lang } from "@/lib/i18n";
+import { dict, EMAIL, GITHUB, LINKEDIN, WHATSAPP_DISPLAY, projectPath, whatsappHref, type Lang } from "@/lib/i18n";
+import { ContactButton } from "./Contact";
 import { Cover } from "./Cover";
 import { SingingLyric } from "./SingingLyric";
 
@@ -42,9 +43,9 @@ export function Home({ lang }: { lang: Lang }) {
               <a className="btn btn--primary" href="#projetos">
                 {t.hero.primary}
               </a>
-              <a className="btn btn--accent" href="#contato">
+              <ContactButton lang={lang} className="btn btn--accent">
                 {t.hero.accent}
-              </a>
+              </ContactButton>
             </div>
           </div>
           <Link href={projectPath(lang, featured.slug)} className="hero-visual" aria-label={`${featured.title}: ${t.work.caseLink}`}>
@@ -197,10 +198,33 @@ export function Home({ lang }: { lang: Lang }) {
             <p>{t.contact.text}</p>
           </div>
           <div className="contact-actions">
-            <a className="btn btn--accent" href={`mailto:${EMAIL}`}>
-              {t.contact.button}
-            </a>
-            <p className="contact-email">{EMAIL}</p>
+            {/* WhatsApp first in Portuguese, email first in English. */}
+            <div className="contact-buttons">
+              {lang === "pt" ? (
+                <>
+                  <a className="btn btn--accent" target="_blank" rel="noopener noreferrer" href={whatsappHref(t.talk.message)}>
+                    {t.contact.whatsapp}
+                  </a>
+                  <ContactButton lang={lang} start="email" className="btn btn--ghost-deep">
+                    {t.contact.email}
+                  </ContactButton>
+                </>
+              ) : (
+                <>
+                  <ContactButton lang={lang} start="email" className="btn btn--accent">
+                    {t.contact.email}
+                  </ContactButton>
+                  <a className="btn btn--ghost-deep" target="_blank" rel="noopener noreferrer" href={whatsappHref(t.talk.message)}>
+                    {t.contact.whatsapp}
+                  </a>
+                </>
+              )}
+            </div>
+            <p className="contact-email">
+              WhatsApp {WHATSAPP_DISPLAY[lang]}
+              <br />
+              {EMAIL}
+            </p>
             <p className="contact-links">
               <a target="_blank" rel="noopener noreferrer" href={LINKEDIN}>LinkedIn</a>
               <a target="_blank" rel="noopener noreferrer" href={GITHUB}>GitHub</a>

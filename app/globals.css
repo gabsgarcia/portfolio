@@ -942,3 +942,65 @@ h3 {
 @media (min-width: 1100px) {
   .decision-grid li:first-child { grid-column: span 2; }
 }
+
+/* Contact section: two ways in, side by side when they fit. */
+.contact-buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* Contact pop-up (components/Contact.tsx). Opened by every "talk to me" button. */
+.talk {
+  border: 1px solid var(--line);
+  padding: 0;
+  border-radius: var(--radius-lg);
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgba(14, 10, 36, 0.55);
+}
+.talk[open] { animation: talk-in 220ms var(--ease-out); }
+.talk::backdrop { background: rgba(14, 10, 36, 0.55); }
+@keyframes talk-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@media (prefers-reduced-motion: reduce) { .talk[open] { animation: none; } }
+.talk__body { padding: var(--space-6); display: grid; gap: var(--space-4); }
+.talk__head { display: flex; align-items: center; gap: var(--space-3); }
+.talk__head .avail__avatar { flex: none; background: var(--peach-glow); color: var(--on-peach); }
+.talk__head h2 { flex: 1; font-size: clamp(26px, 6vw, 32px); }
+.talk__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -10px 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.talk__close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@media (hover: hover) and (pointer: fine) { .talk__close:hover { background: var(--violet-soft); } }
+.talk__text { color: var(--ink-muted); font-size: 17px; }
+.talk__choices { display: grid; gap: var(--space-3); }
+.talk-choice {
+  width: 100%;
+  min-height: 60px;
+  flex-direction: column;
+  gap: 4px;
+  padding-inline: var(--space-3);
+  white-space: normal;
+  text-align: center;
+}
+.talk-choice__detail { font-size: 13px; font-weight: 500; opacity: 0.8; overflow-wrap: anywhere; }
+.talk__ready {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--violet-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.talk__ready span { font-weight: 700; }
+.talk__back { justify-self: start; border: 0; background: none; padding: 8px 0; font: inherit; font-weight: 600; color: var(--violet); cursor: pointer; }
+.talk__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button.btn { cursor: pointer; }
+button.btn--ghost { background: transparent; }

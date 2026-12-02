@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { liveHref, projects } from "@/content/projects";
-import { dict, EMAIL, GITHUB, LINKEDIN, WHATSAPP_DISPLAY, mailHref, projectPath, whatsappHref, type Lang } from "@/lib/i18n";
+import { dict, EMAIL, GITHUB, LINKEDIN, WHATSAPP_DISPLAY, projectPath, whatsappHref, type Lang } from "@/lib/i18n";
 import { ContactButton } from "./Contact";
 import { Cover } from "./Cover";
 import { SingingLyric } from "./SingingLyric";
@@ -205,15 +205,15 @@ export function Home({ lang }: { lang: Lang }) {
                   <a className="btn btn--accent" target="_blank" rel="noopener noreferrer" href={whatsappHref(t.talk.message)}>
                     {t.contact.whatsapp}
                   </a>
-                  <a className="btn btn--ghost-deep" href={mailHref(t.talk.subject)}>
+                  <ContactButton lang={lang} start="email" className="btn btn--ghost-deep">
                     {t.contact.email}
-                  </a>
+                  </ContactButton>
                 </>
               ) : (
                 <>
-                  <a className="btn btn--accent" href={mailHref(t.talk.subject)}>
+                  <ContactButton lang={lang} start="email" className="btn btn--accent">
                     {t.contact.email}
-                  </a>
+                  </ContactButton>
                   <a className="btn btn--ghost-deep" target="_blank" rel="noopener noreferrer" href={whatsappHref(t.talk.message)}>
                     {t.contact.whatsapp}
                   </a>

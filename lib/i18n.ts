@@ -11,8 +11,18 @@ export function whatsappHref(message: string) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
 }
 
-export function mailHref(subject: string) {
-  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
+export function mailHref(subject: string, body?: string) {
+  const q = `subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
+  return `mailto:${EMAIL}?${q}`;
+}
+
+/** Webmail compose pages: mailto does nothing on a computer with no email app set up. */
+export function gmailHref(subject: string, body: string) {
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function outlookHref(subject: string, body: string) {
+  return `https://outlook.live.com/mail/0/deeplink/compose?to=${EMAIL}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 /** Where each page lives in each language, so the language switch keeps you on the same page. */
@@ -86,6 +96,14 @@ export const dict = {
       email: "Mandar um e-mail",
       ready: "Mensagem pronta",
       close: "Fechar",
+      emailTitle: "Por onde você manda e-mail?",
+      emailText: "Abre já com o assunto e a mensagem preenchidos.",
+      gmail: "Gmail",
+      outlook: "Outlook ou Hotmail",
+      app: "App de e-mail do aparelho",
+      copy: "Copiar o endereço",
+      copied: "Endereço copiado",
+      back: "Voltar",
       message: "Oi, Gabi! Vi seu portfólio e quero conversar sobre um projeto.",
       subject: "Contato pelo portfólio",
       caseMessage: (title: string) => `Oi, Gabi! Vi o case ${title} no seu portfólio e quero conversar.`,
@@ -155,6 +173,14 @@ export const dict = {
       email: "Send me an email",
       ready: "Ready-made message",
       close: "Close",
+      emailTitle: "Where do you send email from?",
+      emailText: "It opens with the subject and message already filled in.",
+      gmail: "Gmail",
+      outlook: "Outlook or Hotmail",
+      app: "My device's email app",
+      copy: "Copy the address",
+      copied: "Address copied",
+      back: "Back",
       message: "Hi Gabi! I saw your portfolio and I'd like to talk about a project.",
       subject: "Hello from your portfolio",
       caseMessage: (title: string) => `Hi Gabi! I read the ${title} case study on your portfolio and I'd like to talk.`,

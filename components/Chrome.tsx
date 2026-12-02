@@ -61,7 +61,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <a target="_blank" rel="noopener noreferrer" href={LINKEDIN}>LinkedIn</a>
           <a target="_blank" rel="noopener noreferrer" href={GITHUB}>GitHub</a>
           <a target="_blank" rel="noopener noreferrer" href={whatsappHref(t.talk.message)}>WhatsApp {WHATSAPP_DISPLAY[lang]}</a>
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <ContactButton lang={lang} start="email">{EMAIL}</ContactButton>
         </span>
       </div>
     </footer>

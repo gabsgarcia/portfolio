@@ -16,7 +16,7 @@ export function CaseStudy({ project, lang }: { project: Project; lang: Lang }) {
             <span aria-hidden="true">←</span> {t.back}
           </Link>
           <span className="tag">{project.tag[lang]}</span>
-          <h1 className="case-title">{project.title}</h1>
+          <h1 className={project.title.length > 10 ? "case-title case-title--long" : "case-title"}>{project.title}</h1>
           <p className="case-lead">{cs.lead[lang]}</p>
           <div className="case-cover">
             <Cover kind={project.cover} lang={lang} />

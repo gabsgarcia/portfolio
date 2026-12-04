@@ -7,7 +7,7 @@ import type { Lang } from "@/lib/i18n";
 
 type T = Record<Lang, string>;
 
-export type CoverKind = "rongalong" | "kissa" | "prumo" | "kanban" | "data";
+export type CoverKind = "rongalong" | "kissa" | "prumo" | "players";
 
 export type Project = {
   slug: string;
@@ -194,28 +194,61 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "job-tracker",
-    title: "Job Tracker",
-    tag: { pt: "Ferramenta com IA", en: "AI tool" },
+    slug: "players4players",
+    title: "Players4Players",
+    tag: { pt: "Meu primeiro full-stack", en: "My first full-stack app" },
     summary: {
-      pt: "Quadro Kanban para candidaturas de emprego, com cadastro rápido por IA a partir do link da vaga e estatísticas.",
-      en: "Kanban board for job applications, with AI quick-add from a job link and stats.",
+      pt: "Meu projeto final da Le Wagon, em 2021: um app em Rails para quem tem pouco tempo marcar partidas online com outros jogadores, com chat em tempo real. Em 2026 voltei a ele, consertei, escrevi testes e coloquei no ar.",
+      en: "My Le Wagon final project, from 2021: a Rails app for busy people to schedule online games with other players, with real-time chat. In 2026 I came back to it, fixed it, added tests and put it online.",
     },
-    stack: ["Next.js", "TypeScript", "Supabase", "Claude API"],
-    cover: "kanban",
-    code: "https://github.com/gabsgarcia/job-tracker",
-  },
-  {
-    slug: "airbnb-rio",
-    title: "Airbnb Rio",
-    tag: { pt: "Dados", en: "Data" },
-    summary: {
-      pt: "Engenharia de dados e checagem de qualidade no conjunto Inside Airbnb do Rio de Janeiro: anúncios, avaliações e calendário.",
-      en: "Data engineering and quality checks on the Inside Airbnb dataset for Rio de Janeiro: listings, reviews and calendar.",
+    stack: ["Ruby on Rails", "PostgreSQL", "Action Cable", "Docker", "GitHub Actions", "Render"],
+    cover: "players",
+    live: "https://players4players.onrender.com",
+    code: "https://github.com/gabsgarcia/players4players",
+    caseStudy: {
+      lead: {
+        pt: "Meu primeiro app full-stack, feito no fim do bootcamp e terminado anos depois.",
+        en: "My first full-stack app, built at the end of bootcamp and finished years later.",
+      },
+      problem: {
+        pt: [
+          "Quem trabalha e estuda tem pouco tempo para jogar, e é difícil achar gente para jogar junto no mesmo horário. O Players4Players junta essas pessoas: você escolhe um jogo, marca dia e hora, e outros jogadores entram na sessão.",
+          "Foi o projeto final do meu bootcamp na Le Wagon, em 2021, e o meu primeiro projeto full-stack. Começou em equipe, mas parte do time saiu no meio do caminho: construí a maior parte do app, consertei o chat para funcionar de ponta a ponta e apresentei sozinha no Demo Day.",
+        ],
+        en: [
+          "People who work and study have little time to play, and it's hard to find others free at the same hour. Players4Players brings them together: you pick a game, set a day and time, and other players join the session.",
+          "It was my final project at the Le Wagon bootcamp, in 2021, and my first full-stack project. It started as a team project, but part of the team left along the way: I built most of the app, fixed the chat so it worked end to end and presented it alone on Demo Day.",
+        ],
+      },
+      solution: {
+        pt: [
+          "Uma biblioteca de jogos gratuitos vinda da API FreeToGame, com busca, filtros, listas pessoais e avaliações com estrelas. Cada jogo mostra as próximas sessões marcadas para ele.",
+          "Cada sessão mostra quem criou e quem vai jogar, e tem um chat em tempo real para combinar a partida.",
+          "Em 2026 voltei ao código: consertei entrar numa sessão, que nunca tinha funcionado, escrevi testes automatizados, criei um login de convidado e coloquei o app no ar. Ele roda num plano gratuito, então a primeira visita pode levar cerca de um minuto para acordar.",
+        ],
+        en: [
+          "A library of free games from the FreeToGame API, with search, filters, personal lists and star ratings. Every game shows the upcoming sessions planned for it.",
+          "Each session shows who created it and who is playing, with a real-time chat to plan the match.",
+          "In 2026 I came back to the code: I fixed joining a session, which had never worked, wrote automated tests, added a guest login and put the app online. It runs on a free plan, so the first visit can take about a minute to wake up.",
+        ],
+      },
+      decisions: {
+        pt: [
+          { name: "Consertar o código antigo, sem reescrever", text: "O app segue no Rails 6 da época. Em vez de recomeçar do zero, li o código, achei o que estava quebrado e consertei aos poucos, em pull requests pequenos. É o trabalho mais comum em projetos reais: manter e melhorar o que já existe." },
+          { name: "Testes antes de mexer", text: "Escrevi testes para cada coisa que ia consertar. O GitHub Actions roda todos e monta a imagem Docker a cada pull request, então um conserto não quebra outra parte sem eu ver." },
+          { name: "Chat em tempo real sem custo extra", text: "O chat usa Action Cable sem Redis pago, o que basta para um servidor só. Docker no Render, banco Postgres no Neon e imagens no Cloudinary, tudo em planos gratuitos." },
+          { name: "Entrar sem criar conta", text: "Quem chega pelo portfólio só quer olhar. O botão \"Explore as guest\" entra numa conta de demonstração com sessões, conversas e avaliações de exemplo." },
+          { name: "O visual pixel da época, mantido", text: "O fundo em pixel art animado e os títulos em fonte de fliperama são a cara do projeto. Mantive o estilo e arrumei só o que atrapalhava o uso, como estrelas de avaliação que funcionam pelo teclado." },
+        ],
+        en: [
+          { name: "Fixing old code instead of rewriting it", text: "The app still runs the Rails 6 of its time. Instead of starting over, I read the code, found what was broken and fixed it step by step, in small pull requests. That is the most common work on real projects: keeping what exists running and making it better." },
+          { name: "Tests before changes", text: "I wrote tests for each thing I was about to fix. GitHub Actions runs them all and builds the Docker image on every pull request, so a fix can't quietly break something else." },
+          { name: "Real-time chat at no extra cost", text: "The chat uses Action Cable without a paid Redis, which is enough for a single server. Docker on Render, Postgres on Neon and images on Cloudinary, all on free plans." },
+          { name: "Look around without signing up", text: "Visitors coming from my portfolio just want to look. The \"Explore as guest\" button opens a demo account with sample sessions, chats and reviews." },
+          { name: "The original pixel look, kept", text: "The animated pixel-art background and arcade-font headings are the project's personality. I kept the style and only fixed what got in the way, like star ratings that work from the keyboard." },
+        ],
+      },
     },
-    stack: ["Python", "SQL"],
-    cover: "data",
-    code: "https://github.com/gabsgarcia/analytics_engineering_project",
   },
 ];
 

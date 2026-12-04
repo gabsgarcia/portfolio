@@ -489,57 +489,63 @@ h3 {
 .prumo-cv-you { justify-self: end; background: #1f3a6e; color: #f6f4ee; }
 .prumo-cv-bot { background: #f6f4ee; border-left: 2px solid #1f3a6e; }
 
-.cover--kanban {
+/* Players4Players keeps its own look: pixel city at dusk, teal and arcade type. */
+.cover--players {
+  position: relative;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  padding: 22px;
-  background: #1e2a5a;
-}
-
-.kb-col {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.kb-name { font: 500 12px/16px var(--font-mono), monospace; color: #c9d6ff; }
-
-.kb-card {
-  display: block;
-  height: 34px;
-  border-radius: 6px;
-  background: #f6f1ea;
-}
-
-.kb-col:nth-child(3) .kb-card { background: #4ade9b; }
-
-.cover--data {
-  display: grid;
-  grid-template-rows: 1fr auto;
+  align-content: start;
+  justify-items: start;
   gap: 12px;
-  padding: 24px;
-  background: #0f3b2c;
+  padding: clamp(18px, 4vw, 30px);
+  background: linear-gradient(#8fdcc3, #4fc4bc 55%, #2f8f8f);
+  color: #00111f;
 }
-
-.data-bars {
+.p4p-city { position: absolute; inset: auto 0 0 0; width: 100%; height: 96px; fill: #1d5a63; opacity: 0.9; }
+.p4p-city .p4p-win { fill: #ffd36b; }
+.p4p-title {
+  position: relative;
+  font: 400 clamp(26px, 3.4vw, 36px)/1 var(--font-players), monospace;
+  letter-spacing: 0.01em;
+}
+.p4p-card {
+  position: relative;
   display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  min-height: 150px;
+  gap: 12px;
+  width: min(100%, 300px);
+  padding: 8px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 6px 0 rgba(0, 17, 31, 0.18);
 }
-
-.data-bars span {
-  flex: 1;
-  border-radius: 4px 4px 0 0;
-  background: #4ade9b;
+.p4p-thumb {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  flex: 0 0 56px;
+  height: 56px;
+  border-radius: 3px;
+  overflow: hidden;
 }
-
-.data-bars span:nth-child(4n) { background: #fadfcf; }
-.data-label { font: 500 12px/16px var(--font-mono), monospace; color: #bfe9d4; }
+.p4p-thumb i:nth-child(1) { background: #e8553e; }
+.p4p-thumb i:nth-child(2) { background: #00111f; }
+.p4p-thumb i:nth-child(3) { background: #ffb23f; }
+.p4p-thumb i:nth-child(4) { background: #4fc4bc; }
+.p4p-info { display: grid; gap: 2px; font-size: 12px; line-height: 1.3; color: #3a4a55; }
+.p4p-info b { font-size: 15px; color: #00111f; }
+.p4p-players { display: flex; align-items: center; gap: 2px; }
+.p4p-players i { width: 10px; height: 10px; border-radius: 2px; background: #00111f; }
+.p4p-players i:nth-child(2) { background: #e8553e; }
+.p4p-players i:nth-child(3) { background: #2f8f8f; margin-right: 4px; }
+.p4p-chat {
+  position: relative;
+  margin-left: clamp(0px, 6vw, 48px);
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #00111f;
+  color: #f6f1ea;
+  font-size: 13px;
+}
+.p4p-chat b { color: #8fdcc3; margin-right: 4px; }
 
 /* Hero picture: a lyric line singing in depth (components/SingingLyric.tsx) */
 .sing {
@@ -636,6 +642,9 @@ h3 {
   .card--featured { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
   .card--featured .card__media { padding: var(--space-4); }
   .card--featured .card__body { justify-content: center; padding: var(--space-12) var(--space-8); }
+  /* An odd last card in the grid spans the row, so it gets the same side-by-side layout. */
+  .card-grid > .card:last-child:nth-child(odd) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .card-grid > .card:last-child:nth-child(odd) .card__body { justify-content: center; padding: var(--space-8); }
 }
 
 .card-grid {
@@ -645,6 +654,8 @@ h3 {
 
 @media (min-width: 720px) {
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last card takes the whole row instead of leaving a hole. */
+  .card-grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* Services */
@@ -885,6 +896,9 @@ h3 {
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
+
+/* Long names (PLAYERS4PLAYERS) get a smaller size so they stay on one line. */
+.case-title--long { font-size: clamp(26px, 7.6vw, 108px); }
 
 .case-lead {
   margin-top: var(--space-6);

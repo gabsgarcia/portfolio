@@ -17,6 +17,7 @@ export function Header({ lang, otherHref }: { lang: Lang; otherHref: string }) {
           <a href={`${home}#metodo`}>{t.nav.method}</a>
           <Link href={labPath(lang)} className="nav-lab">{t.nav.lab}</Link>
           <a href={`${home}#contato`}>{t.nav.contact}</a>
+          <a target="_blank" rel="noopener noreferrer" href={t.nav.cvHref}>{t.nav.cv}</a>
           <a href={otherHref} hrefLang={lang === "pt" ? "en" : "pt-BR"} aria-label={t.nav.otherLangLabel} className="lang-switch">
             {t.nav.otherLang}
           </a>
@@ -60,6 +61,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <span className="footer-links">
           <a target="_blank" rel="noopener noreferrer" href={LINKEDIN}>LinkedIn</a>
           <a target="_blank" rel="noopener noreferrer" href={GITHUB}>GitHub</a>
+          <a target="_blank" rel="noopener noreferrer" href={t.nav.cvHref}>{t.nav.cv} (PDF)</a>
           <a target="_blank" rel="noopener noreferrer" href={whatsappHref(t.talk.message)}>WhatsApp {WHATSAPP_DISPLAY[lang]}</a>
           <ContactButton lang={lang} start="email">{EMAIL}</ContactButton>
         </span>

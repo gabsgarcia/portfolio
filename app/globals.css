@@ -914,6 +914,67 @@ h3 {
 }
 
 .case-cover .cover { min-height: 320px; }
+
+.case-role {
+  margin-top: var(--space-4);
+  max-width: 62ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+.case-role strong { color: var(--ink); font-weight: 700; }
+
+/* Desktop + phone picture: the image carries its own soft background. */
+.case-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-12);
+  border-radius: var(--radius-lg);
+}
+
+/* Short loops of the live site. Desktop clips take the wide column, phone clips a narrow one. */
+.case-motion { padding-top: 0; }
+.case-clips { display: grid; gap: var(--space-8); align-items: start; }
+@media (min-width: 860px) {
+  .case-clips--2 { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); }
+}
+.case-clip { display: grid; gap: var(--space-3); margin: 0; }
+.case-clip--phone { max-width: 300px; justify-self: center; width: 100%; }
+.case-clip__frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.case-clip--phone .case-clip__frame { border-radius: 32px; border: 8px solid #1b1d22; }
+.case-clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.case-clip--phone video { aspect-ratio: 540 / 1168; }
+.case-clip figcaption { font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+.case-clip__toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(14, 10, 36, 0.72);
+  color: #fff;
+  cursor: pointer;
+}
+.case-clip__toggle svg { width: 16px; height: 16px; fill: currentColor; }
+.case-clip__toggle:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+
+.case-end { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; justify-content: space-between; }
+.case-next { display: grid; gap: var(--space-1); text-align: right; color: var(--on-deep); text-decoration: none; margin-left: auto; }
+.case-next__label { font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-deep-muted); }
+.case-next__title { font: 800 clamp(24px, 4vw, 40px)/1.1 var(--font-display), sans-serif; letter-spacing: -0.02em; }
+.case-next:hover .case-next__title { text-decoration: underline; text-underline-offset: 6px; }
+.case-next:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; border-radius: var(--radius-sm); }
 .band--tint { background: var(--violet-soft); }
 .prose { display: grid; gap: var(--space-4); font-size: 18px; line-height: 1.65; max-width: 62ch; }
 

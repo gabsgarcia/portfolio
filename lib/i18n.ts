@@ -115,7 +115,7 @@ export const dict = {
     footer: "Feito com Next.js e revisado à mão.",
     back: "Voltar para o início",
     backToWork: "Voltar para os projetos",
-    caseLabels: { problem: "O problema", solution: "O que eu construí", decisions: "Decisões que importam", stack: "Stack", links: "Links", codePrivate: "Código privado" },
+    caseLabels: { problem: "O problema", solution: "O que eu construí", decisions: "Decisões que importam", stack: "Stack", links: "Links", codePrivate: "Código privado", role: "Meu papel", motion: "O site funcionando", motionLead: "Trechos curtos gravados do site no ar.", next: "Próximo projeto", pause: "Pausar vídeo", play: "Tocar vídeo" },
   },
   en: {
     metaTitle: "Gabi Garcia · Full-stack developer",
@@ -192,7 +192,7 @@ export const dict = {
     footer: "Built with Next.js and reviewed by hand.",
     back: "Back to home",
     backToWork: "Back to all work",
-    caseLabels: { problem: "The problem", solution: "What I built", decisions: "Decisions that matter", stack: "Stack", links: "Links", codePrivate: "Private code" },
+    caseLabels: { problem: "The problem", solution: "What I built", decisions: "Decisions that matter", stack: "Stack", links: "Links", codePrivate: "Private code", role: "My role", motion: "The site at work", motionLead: "Short clips recorded from the live site.", next: "Next project", pause: "Pause video", play: "Play video" },
   },
 } as const;
 

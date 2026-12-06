@@ -600,9 +600,28 @@ h3 {
   overflow: hidden;
 }
 
+/* Real screenshot with a clip that fades in over it while the card is in focus (CardMedia.tsx). */
+.card-shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  transition: transform 300ms var(--ease-out);
+}
+.card-shot img { display: block; width: 100%; height: auto; }
+.card-shot video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 250ms var(--ease-out);
+}
+.card-shot--playing video { opacity: 1; }
+
 /* Only the cover reacts, and only for mouse users: no lifting cards. */
 @media (hover: hover) and (pointer: fine) {
-  .card:hover .cover { transform: scale(1.015); }
+  .card:hover .cover, .card:hover .card-shot { transform: scale(1.015); }
   .card__title a:hover { color: var(--violet); }
 }
 

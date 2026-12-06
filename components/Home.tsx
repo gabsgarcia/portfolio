@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { liveHref, projects } from "@/content/projects";
+import { liveHref, projects, type Project } from "@/content/projects";
 import { dict, EMAIL, GITHUB, LINKEDIN, WHATSAPP_DISPLAY, projectPath, whatsappHref, type Lang } from "@/lib/i18n";
 import { ContactButton } from "./Contact";
 import { Cover } from "./Cover";
+import { CardMedia } from "./CardMedia";
 import { SingingLyric } from "./SingingLyric";
 
 const skills: { name: string; abbr: string; family: "ruby" | "blue" | "green" | "amber" }[] = [
@@ -69,7 +70,7 @@ export function Home({ lang }: { lang: Lang }) {
 
           <article className="card card--featured">
             <Link href={projectPath(lang, featured.slug)} className="card__media" tabIndex={-1} aria-hidden="true">
-              <Cover kind={featured.cover} lang={lang} />
+              <ProjectMedia project={featured} lang={lang} />
             </Link>
             <div className="card__body">
               <span className="tag">{featured.tag[lang]}</span>
@@ -101,7 +102,7 @@ export function Home({ lang }: { lang: Lang }) {
               return (
                 <article className="card" key={p.slug}>
                   <a {...ext} href={href} className="card__media" tabIndex={-1} aria-hidden="true">
-                    <Cover kind={p.cover} lang={lang} />
+                    <ProjectMedia project={p} lang={lang} />
                   </a>
                   <div className="card__body">
                     <span className="tag">{p.tag[lang]}</span>
@@ -234,4 +235,14 @@ export function Home({ lang }: { lang: Lang }) {
       </section>
     </main>
   );
+}
+
+/** A real screenshot (and a short clip) when the case has them, the drawn cover otherwise. */
+function ProjectMedia({ project, lang }: { project: Project; lang: Lang }) {
+  const cs = project.caseStudy;
+  if (!cs?.showcase) return <Cover kind={project.cover} lang={lang} />;
+  const suffix = lang === "en" ? "-en" : "";
+  const base = `/cases/${project.slug}`;
+  const clip = cs.clips?.find((c) => c.device === "desktop");
+  return <CardMedia image={`${base}/vitrine${suffix}.webp`} clip={clip && `${base}/${clip.name}${suffix}`} />;
 }

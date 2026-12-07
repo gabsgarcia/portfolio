@@ -15,12 +15,14 @@ export function Photo({
   sizes,
   priority,
   className,
+  children,
 }: {
   name: PhotoKey;
   lang: Lang;
   sizes: string;
   priority?: boolean;
   className?: string;
+  children?: React.ReactNode;
 }) {
   const alt = photos[name][lang];
   const file = `/demos/kissa/${name}.jpg`;
@@ -37,6 +39,7 @@ export function Photo({
           </span>
         </div>
       )}
+      {children}
     </figure>
   );
 }

@@ -58,7 +58,12 @@ export function KissaPage({ lang }: { lang: Lang }) {
           </div>
 
           <div className="ks-hero-visual">
-            <Photo name="hero" lang={lang} sizes="(min-width: 900px) 52vw, 100vw" priority className="ks-hero-photo" />
+            <Photo name="hero" lang={lang} sizes="(min-width: 900px) 52vw, 100vw" priority className="ks-hero-photo">
+              {/* The branch shadow falls only on the wall in the photo, not on the glass or the window */}
+              <div className="ks-wall" aria-hidden="true">
+                <LeafShadow className="ks-leaves" />
+              </div>
+            </Photo>
             <p className="ks-vertical" lang="ja" aria-describedby="ks-vertical-meaning">
               {t.vertical}
             </p>
@@ -66,7 +71,6 @@ export function KissaPage({ lang }: { lang: Lang }) {
               {t.verticalMeaning}
             </p>
           </div>
-          <LeafShadow className="ks-leaves" />
         </section>
 
         {/* Menu on the page, not in a PDF: loads at once and Google can read it */}

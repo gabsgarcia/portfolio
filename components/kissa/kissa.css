@@ -210,20 +210,30 @@
   color: var(--sumi-soft);
 }
 
-/* Branch shadow over the whole hero; multiply makes it a shadow on paper and photo alike */
+/* Branch shadow on the wall of the hero photo. .ks-wall matches the whole 2:3 picture as
+   object-fit: cover places it (full width, centred vertically), so the wall outline below,
+   in picture percentages, stays on the wall at every screen size. */
+.ks-wall {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  transform: translateY(-50%);
+  clip-path: polygon(50% 0, 98% 0, 98% 69%, 60.5% 69%, 60.5% 45%, 50% 45%);
+  mix-blend-mode: multiply;
+  opacity: 0.32;
+  pointer-events: none;
+}
 .ks-leaves {
   position: absolute;
-  z-index: 3;
   top: -6%;
-  right: -8%;
-  width: min(820px, 110vw);
+  right: -22%;
+  width: 115%;
   height: auto;
   aspect-ratio: 1;
   color: #1e2b18;
-  opacity: 0.2;
-  filter: blur(5px);
-  mix-blend-mode: multiply;
-  pointer-events: none;
+  filter: blur(4px);
 }
 
 @media (min-width: 900px) {
@@ -236,8 +246,6 @@
     min-height: min(92vh, 900px);
   }
   .ks-hero-text { padding-bottom: 6vh; }
-  /* On wide screens the branch reaches further into the photo, so its sway reads at a glance. */
-  .ks-leaves { width: min(1100px, 80vw); top: -10%; right: 2%; opacity: 0.26; }
   .ks-hero-photo { aspect-ratio: auto; height: min(84vh, 820px); max-height: none; border-radius: var(--radius) 0 0 var(--radius); }
   .ks-vertical { left: -46px; top: 0; color: var(--koicha); text-shadow: none; font-size: 1.25rem; }
   .ks-vertical-meaning { padding-right: var(--gutter); }

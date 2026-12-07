@@ -64,7 +64,7 @@ export function personJsonLd(lang: Lang) {
     alternateName: "Gabi Garcia",
     url: SITE_URL,
     email: `mailto:${EMAIL}`,
-    telephone: "+55-31-98103-1426",
+    telephone: "+55-31-98837-0558",
     jobTitle: lang === "pt" ? "Desenvolvedora full-stack" : "Full-stack developer",
     description: dict[lang].metaDescription,
     knowsLanguage: ["pt-BR", "en"],

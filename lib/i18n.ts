@@ -4,8 +4,8 @@ export const EMAIL = "gabriella.rv.garcia@gmail.com";
 export const LINKEDIN = "https://linkedin.com/in/gabriella-rv-garcia";
 export const GITHUB = "https://github.com/gabsgarcia";
 /** Work-only WhatsApp. Primary contact in Brazil; email comes first in English. */
-export const WHATSAPP = "5531981031426";
-export const WHATSAPP_DISPLAY = { pt: "(31) 98103-1426", en: "+55 31 98103-1426" } as const;
+export const WHATSAPP = "5531988370558";
+export const WHATSAPP_DISPLAY = { pt: "(31) 98837-0558", en: "+55 31 98837-0558" } as const;
 
 export function whatsappHref(message: string) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;

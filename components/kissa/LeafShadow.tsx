@@ -10,6 +10,7 @@ const LEAF = "M0 0 C 26 -20, 88 -22, 128 0 C 88 22, 26 20, 0 0 Z";
 // The angles follow the sunlight in the hero photo: shadows fall from upper left to lower
 // right at about 38 degrees, parallel to the window's shade edge on the wall.
 const branches = [
+  { x: 270, y: 20, angle: 38, length: 520, leaves: [60, 120, 180, 240, 300, 360, 420, 480] },
   { x: 200, y: 110, angle: 38, length: 520, leaves: [70, 140, 200, 270, 330, 400, 460] },
   { x: 230, y: 300, angle: 36, length: 420, leaves: [60, 120, 190, 250, 320, 380] },
   { x: 300, y: 470, angle: 40, length: 300, leaves: [50, 110, 170, 240] },

@@ -1,12 +1,19 @@
+import Image from "next/image";
 import Link from "next/link";
-import { liveHref, type Project } from "@/content/projects";
-import { dict, homePath, type Lang } from "@/lib/i18n";
+import { liveHref, projects, type Project } from "@/content/projects";
+import { CaseClip } from "./CaseClip";
+import { dict, homePath, projectPath, type Lang } from "@/lib/i18n";
 import { Cover } from "./Cover";
 
 export function CaseStudy({ project, lang }: { project: Project; lang: Lang }) {
   const t = dict[lang];
   const cs = project.caseStudy!;
   const l = t.caseLabels;
+  const suffix = lang === "en" ? "-en" : "";
+  const media = `/cases/${project.slug}`;
+  const cases = projects.filter((p) => p.caseStudy);
+  const next = cases[(cases.findIndex((p) => p.slug === project.slug) + 1) % cases.length];
+  const nextHref = projectPath(lang, next.slug);
 
   return (
     <main>
@@ -18,11 +25,48 @@ export function CaseStudy({ project, lang }: { project: Project; lang: Lang }) {
           <span className="tag">{project.tag[lang]}</span>
           <h1 className={project.title.length > 10 ? "case-title case-title--long" : "case-title"}>{project.title}</h1>
           <p className="case-lead">{cs.lead[lang]}</p>
-          <div className="case-cover">
-            <Cover kind={project.cover} lang={lang} />
-          </div>
+          <p className="case-role">
+            <strong>{l.role}:</strong> {cs.role[lang]}
+          </p>
+          {cs.showcase ? (
+            <Image
+              className="case-shot"
+              src={`${media}/vitrine${suffix}.webp`}
+              alt={cs.showcase.alt[lang]}
+              width={2400}
+              height={1500}
+              sizes="(min-width: 1400px) 1300px, 92vw"
+              priority
+            />
+          ) : (
+            <div className="case-cover">
+              <Cover kind={project.cover} lang={lang} />
+            </div>
+          )}
         </div>
       </section>
+
+      {cs.clips && cs.clips.length > 0 && (
+        <section className="band case-motion" aria-labelledby="motion">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="motion">{l.motion}</h2>
+              <p>{l.motionLead}</p>
+            </div>
+            <div className={`case-clips case-clips--${cs.clips.length}`}>
+              {cs.clips.map((c) => (
+                <CaseClip
+                  key={c.name}
+                  base={`${media}/${c.name}${suffix}`}
+                  device={c.device}
+                  caption={c.caption[lang]}
+                  labels={{ play: l.play, pause: l.pause }}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="band" aria-labelledby="problem">
         <div className="wrap two-col">
@@ -87,6 +131,14 @@ export function CaseStudy({ project, lang }: { project: Project; lang: Lang }) {
           <Link href={`${homePath(lang)}#projetos`} className="btn btn--ghost-deep">
             <span aria-hidden="true">←</span> {t.backToWork}
           </Link>
+          {next.slug !== project.slug && (
+            <Link href={nextHref} className="case-next">
+              <span className="case-next__label">{l.next}</span>
+              <span className="case-next__title">
+                {next.title} <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+          )}
         </div>
       </section>
     </main>

@@ -43,7 +43,7 @@ export const dict = {
     metaTitle: "Gabi Garcia · Desenvolvedora full-stack",
     metaDescription:
       "Sites rápidos para pequenos negócios, produtos com IA e sistemas web. Desenvolvedora full-stack e professora na Le Wagon.",
-    nav: { work: "Projetos", method: "Como trabalho", lab: "Lab", contact: "Contato", otherLang: "EN", otherLangLabel: "Read in English" },
+    nav: { work: "Projetos", method: "Como trabalho", lab: "Lab", contact: "Contato", cv: "Currículo", cvHref: "/curriculo-gabriella-garcia.pdf", otherLang: "EN", otherLangLabel: "Read in English" },
     hero: {
       intro:
         "Desenvolvedora full-stack e professora na Le Wagon. Faço sites rápidos para pequenos negócios e produtos com IA que funcionam de verdade.",
@@ -115,13 +115,13 @@ export const dict = {
     footer: "Feito com Next.js e revisado à mão.",
     back: "Voltar para o início",
     backToWork: "Voltar para os projetos",
-    caseLabels: { problem: "O problema", solution: "O que eu construí", decisions: "Decisões que importam", stack: "Stack", links: "Links", codePrivate: "Código privado" },
+    caseLabels: { problem: "O problema", solution: "O que eu construí", decisions: "Decisões que importam", stack: "Stack", links: "Links", codePrivate: "Código privado", role: "Meu papel", motion: "O site funcionando", motionLead: "Trechos curtos gravados do site no ar.", next: "Próximo projeto", pause: "Pausar vídeo", play: "Tocar vídeo" },
   },
   en: {
     metaTitle: "Gabi Garcia · Full-stack developer",
     metaDescription:
       "Fast websites for small businesses, AI products and web apps. Full-stack developer and Le Wagon teacher.",
-    nav: { work: "Work", method: "How I work", lab: "Lab", contact: "Contact", otherLang: "PT", otherLangLabel: "Ler em português" },
+    nav: { work: "Work", method: "How I work", lab: "Lab", contact: "Contact", cv: "Résumé", cvHref: "/resume-gabriella-garcia.pdf", otherLang: "PT", otherLangLabel: "Ler em português" },
     hero: {
       intro:
         "Full-stack developer and Le Wagon teacher. I build fast websites for small businesses and AI products that actually work.",
@@ -192,7 +192,7 @@ export const dict = {
     footer: "Built with Next.js and reviewed by hand.",
     back: "Back to home",
     backToWork: "Back to all work",
-    caseLabels: { problem: "The problem", solution: "What I built", decisions: "Decisions that matter", stack: "Stack", links: "Links", codePrivate: "Private code" },
+    caseLabels: { problem: "The problem", solution: "What I built", decisions: "Decisions that matter", stack: "Stack", links: "Links", codePrivate: "Private code", role: "My role", motion: "The site at work", motionLead: "Short clips recorded from the live site.", next: "Next project", pause: "Pause video", play: "Play video" },
   },
 } as const;
 

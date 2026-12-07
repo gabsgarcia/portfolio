@@ -20,6 +20,14 @@ export type Project = {
   code?: string;
   caseStudy?: {
     lead: T;
+    /** One line on what Gabi did, shown under the lead. */
+    role: T;
+    /** Desktop + phone picture shown at the top instead of the drawn cover.
+     *  Files live in public/cases/<slug>/: vitrine.webp and vitrine-en.webp. */
+    showcase?: { alt: T };
+    /** Short muted loops, public/cases/<slug>/<name>(-en).mp4 + .webm + -poster.webp.
+     *  Keep each under ~1 MB and 5 to 10 seconds. */
+    clips?: { name: string; device: "desktop" | "phone"; caption: T }[];
     problem: Record<Lang, string[]>;
     solution: Record<Lang, string[]>;
     decisions: Record<Lang, { name: string; text: string }[]>;
@@ -42,6 +50,10 @@ export const projects: Project[] = [
       lead: {
         pt: "Cante músicas tailandesas no dia em que saem, mesmo sem ler tailandês.",
         en: "Sing Thai songs the day they come out, even if you can't read Thai.",
+      },
+      role: {
+        pt: "Produto meu, do começo ao fim: ideia, design, código, banco de dados e uso da IA.",
+        en: "My own product, end to end: idea, design, code, database and the AI integration.",
       },
       problem: {
         pt: [
@@ -106,6 +118,20 @@ export const projects: Project[] = [
         pt: "Um café de bairro com cara de lugar de verdade, não de template.",
         en: "A neighbourhood café that looks like a real place, not a template.",
       },
+      role: {
+        pt: "Tudo, do conceito ao site no ar: identidade visual, textos, fotos feitas com IA e código.",
+        en: "Everything from concept to launch: visual identity, copy, AI-made photos and code.",
+      },
+      showcase: {
+        alt: {
+          pt: "O site do Kissa no computador e no celular: o nome Kissa em verde matcha, o carimbo vermelho 喫茶 e a foto de um matcha latte na janela.",
+          en: "The Kissa site on a computer and a phone: the name Kissa in matcha green, the red 喫茶 stamp and a photo of a matcha latte by the window.",
+        },
+      },
+      clips: [
+        { name: "folhas", device: "desktop", caption: { pt: "A sombra de folhas balança devagar sobre a foto do topo.", en: "A leaf shadow sways slowly over the top photo." } },
+        { name: "cardapio", device: "phone", caption: { pt: "O cardápio no celular, com o botão do iFood sempre à mão.", en: "The menu on a phone, with the iFood button always within reach." } },
+      ],
       problem: {
         pt: [
           "Os sites de cafeteria costumam ter os mesmos problemas: o cardápio é um PDF pesado e desatualizado, o horário não aparece na página inicial e o visual é o mesmo bege com caramelo de sempre.",
@@ -161,6 +187,19 @@ export const projects: Project[] = [
         pt: "Um estúdio de saúde que tira o medo da primeira aula, e um assistente que sabe quando chamar uma pessoa.",
         en: "A health studio that takes the fear out of the first class, and an assistant that knows when to call a person.",
       },
+      role: {
+        pt: "Tudo, do conceito ao site no ar: identidade visual, textos, a base de respostas do assistente, a integração com a IA e o código.",
+        en: "Everything from concept to launch: visual identity, copy, the assistant's knowledge base, the AI integration and the code.",
+      },
+      showcase: {
+        alt: {
+          pt: "O site do Prumo no computador e no celular: o título \"Pilates para voltar a se mexer sem medo\" em azul sobre papel milimetrado e o desenho de um corpo com o fio de prumo.",
+          en: "The Prumo site on a computer and a phone: the headline about getting back to moving without fear in blue on graph paper, and a drawing of a body with the plumb line.",
+        },
+      },
+      clips: [
+        { name: "primeira-aula", device: "desktop", caption: { pt: "A primeira aula passo a passo: o boneco se endireita enquanto a pessoa lê.", en: "The first class step by step: the stick figure straightens up as you read." } },
+      ],
       problem: {
         pt: [
           "Quem procura pilates clínico quase sempre chega com dor, uma cirurgia recente ou uma recomendação médica, e com receio: não sabe o que vai acontecer na primeira aula nem se o corpo aguenta.",
@@ -215,6 +254,10 @@ export const projects: Project[] = [
       lead: {
         pt: "Meu primeiro app full-stack, feito no fim do bootcamp e terminado anos depois.",
         en: "My first full-stack app, built at the end of bootcamp and finished years later.",
+      },
+      role: {
+        pt: "No bootcamp, construí a maior parte do app e apresentei sozinha. Em 2026, consertei, escrevi os testes e coloquei no ar.",
+        en: "At bootcamp I built most of the app and presented it alone. In 2026 I fixed it, wrote the tests and put it online.",
       },
       problem: {
         pt: [

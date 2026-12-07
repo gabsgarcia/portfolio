@@ -210,20 +210,30 @@
   color: var(--sumi-soft);
 }
 
-/* Branch shadow over the whole hero; multiply makes it a shadow on paper and photo alike */
+/* Branch shadow on the wall of the hero photo. .ks-wall matches the whole 2:3 picture as
+   object-fit: cover places it (full width, centred vertically), so the wall outline below,
+   in picture percentages, stays on the wall at every screen size. */
+.ks-wall {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  transform: translateY(-50%);
+  clip-path: polygon(50% 0, 98% 0, 98% 69%, 60.5% 69%, 60.5% 45%, 50% 45%);
+  mix-blend-mode: multiply;
+  opacity: 0.32;
+  pointer-events: none;
+}
 .ks-leaves {
   position: absolute;
-  z-index: 3;
   top: -6%;
-  right: -8%;
-  width: min(820px, 110vw);
+  right: -22%;
+  width: 115%;
   height: auto;
   aspect-ratio: 1;
   color: #1e2b18;
-  opacity: 0.2;
-  filter: blur(5px);
-  mix-blend-mode: multiply;
-  pointer-events: none;
+  filter: blur(4px);
 }
 
 @media (min-width: 900px) {
@@ -493,23 +503,23 @@
 }
 
 @keyframes ks-sway {
-  from { transform: rotate(-1.6deg); }
-  to { transform: rotate(1.8deg); }
+  from { transform: rotate(-4.5deg); }
+  to { transform: rotate(4deg); }
 }
 
 @keyframes ks-drift {
   from { transform: translate(0, 0); }
-  to { transform: translate(-14px, 10px); }
+  to { transform: translate(-30px, 18px); }
 }
 
 @keyframes ks-fade { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .ks-hero-stamp { animation: ks-press 720ms var(--ease-out) 300ms both; }
-  .ks-leaves { animation: ks-fade 1600ms ease 200ms both, ks-drift 14s ease-in-out 1.8s infinite alternate; }
-  .ks-branch { animation: ks-sway 7s ease-in-out infinite alternate; }
-  .ks-branch:nth-child(2) { animation-duration: 9s; animation-delay: -3s; }
-  .ks-branch:nth-child(3) { animation-duration: 11s; animation-delay: -6s; }
+  .ks-leaves { animation: ks-fade 1600ms ease 200ms both, ks-drift 9s ease-in-out 1.8s infinite alternate; }
+  .ks-branch { animation: ks-sway 4s ease-in-out infinite alternate; }
+  .ks-branch:nth-child(2) { animation-duration: 5s; animation-delay: -2s; }
+  .ks-branch:nth-child(3) { animation-duration: 6.5s; animation-delay: -4s; }
 
   /* Photos of the place open like a shoji panel as they come into view */
   @supports (animation-timeline: view()) {

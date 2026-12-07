@@ -32,10 +32,10 @@ export const projects: Project[] = [
     title: "RongAlong",
     tag: { pt: "Produto com IA", en: "AI product" },
     summary: {
-      pt: "Fãs cantam músicas tailandesas sem saber ler tailandês: romanização e tradução linha por linha, com aviso onde a IA não tem certeza.",
-      en: "Fans sing Thai songs without reading Thai: line-by-line romanization and translation, with a warning where the AI isn't sure.",
+      pt: "Fãs cantam músicas tailandesas sem saber ler tailandês: romanização e tradução linha por linha, aviso onde a IA não tem certeza e karaokê com o vídeo oficial, que a IA tenta sincronizar sozinha.",
+      en: "Fans sing Thai songs without reading Thai: line-by-line romanization and translation, a warning where the AI isn't sure, and karaoke with the official video that the AI tries to sync on its own.",
     },
-    stack: ["Next.js", "Supabase", "Claude API", "Vercel"],
+    stack: ["Next.js", "Supabase", "Claude API", "Gemini API", "Vercel"],
     cover: "rongalong",
     live: "https://rongalong.vercel.app",
     caseStudy: {
@@ -57,12 +57,14 @@ export const projects: Project[] = [
         pt: [
           "A fã cola a letra em tailandês. O app limpa a colagem, e a IA devolve cada linha com a romanização para cantar, a tradução e um nível de confiança.",
           "Linhas incertas aparecem com o aviso \"IA em dúvida\" e as palavras duvidosas destacadas. A fã corrige a linha, e cada correção fica salva no histórico.",
-          "Um modo karaokê mostra uma linha por vez, junto do vídeo oficial do YouTube, com sincronia por toque.",
+          "No modo karaokê, a fã cola o link do vídeo oficial do YouTube, que fica salvo com a música. O Gemini assiste ao vídeo e dá um primeiro palpite de quando cada linha começa. Se o palpite errar, ela ajusta a linha com Antes / Depois ou sincroniza tocando no ritmo, e os tempos ficam salvos para qualquer aparelho.",
+          "A interface é em português e inglês, a tradução da letra também, e quem só quer conhecer pode entrar como visitante, sem criar conta, com uma música de demonstração pronta para cantar.",
         ],
         en: [
           "A fan pastes the Thai lyrics. The app cleans the paste, and the AI returns each line with a romanization to sing, a translation and a confidence level.",
           "Uncertain lines get an \"AI unsure\" warning with the doubtful words highlighted. The fan fixes the line, and every correction is kept in the history.",
-          "A karaoke mode shows one line at a time next to the official YouTube video, with tap-to-sync.",
+          "In karaoke mode, the fan pastes the official YouTube link, which is saved with the song. Gemini watches the video and makes a first guess of when each line starts. If the guess is off, the fan nudges a line with Earlier / Later or syncs by tapping along, and the timings are saved for any device.",
+          "The interface is in Portuguese and English, so is the lyric translation, and anyone who just wants a look can come in as a guest, no account needed, with a demo song ready to sing.",
         ],
       },
       decisions: {
@@ -70,6 +72,8 @@ export const projects: Project[] = [
           { name: "A IA diz quando não tem certeza", text: "O pior erro é uma romanização errada com cara de certa. Por isso cada linha traz um nível de confiança, e a correção pela fã é central no produto." },
           { name: "Guardrails antes de salvar", text: "A resposta da IA é conferida antes de entrar no banco, linhas repetidas vão uma vez só e linhas em inglês nem passam pela IA. Custo: cerca de US$ 0,08 por música." },
           { name: "Uma convenção própria de romanização", text: "\"RTGS para cantar\": vogais longas dobradas, hífen entre sílabas, sem marcas de tom, porque a melodia decide." },
+          { name: "A IA chuta, a fã decide", text: "Antes de construir, testei o palpite do Gemini contra a minha própria sincronia por toque. Ele roda em segundo plano, com um modelo reserva se o primeiro estiver ocupado, lê o vídeo pelo link público sem baixar o áudio e é só um ponto de partida: a fã sempre pode corrigir." },
+          { name: "Visitante com limites", text: "Recrutadores e curiosos testam sem cadastro, com login anônimo do Supabase. Visitantes têm até 3 músicas e não usam o palpite automático, para o custo de IA não fugir do controle." },
           { name: "Direito autoral e privacidade", text: "Sem catálogo público de letras. Cada fã vê só as próprias músicas, garantido por Row Level Security no banco." },
           { name: "Acessibilidade desde o início", text: "Idioma declarado em cada camada, aviso com ícone e texto, tailandês com no mínimo 18px e contraste conferido por script." },
         ],
@@ -77,6 +81,8 @@ export const projects: Project[] = [
           { name: "The AI says when it isn't sure", text: "The worst failure is a wrong romanization that looks right. So every line carries a confidence level, and fan corrections are central to the product." },
           { name: "Guardrails before saving", text: "The AI's answer is checked before it reaches the database, repeated lines go once, and English-only lines skip the AI. Cost: about US$0.08 per song." },
           { name: "Its own romanization convention", text: "\"RTGS for singing\": doubled long vowels, hyphens between syllables, no tone marks, because the melody decides." },
+          { name: "The AI guesses, the fan decides", text: "Before building it, I tested Gemini's guess against my own tap-to-sync. It runs in the background, with a backup model when the first one is busy, reads the video from its public link without downloading the audio, and is only a starting point: the fan can always fix it." },
+          { name: "Guests with limits", text: "Recruiters and the curious can try it without signing up, through Supabase anonymous sign-in. Guests get up to 3 songs and no automatic guess, so AI costs stay under control." },
           { name: "Copyright and privacy", text: "No public lyrics catalogue. Each fan only sees their own songs, enforced by Row Level Security in the database." },
           { name: "Accessible from day one", text: "Language declared on every layer, warnings with icon and text, Thai at 18px minimum and contrast checked by a script." },
         ],

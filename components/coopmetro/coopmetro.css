@@ -35,7 +35,7 @@
 @media (max-width: 400px) { .cm-logo img { height: 44px; } }
 .cm-top nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); font-weight: 600; font-size: 15px; }
 .cm-top nav a { text-decoration: none; padding: 10px 0; }
-.cm-top nav a:hover { color: var(--petrol); }
+@media (hover: hover) and (pointer: fine) { .cm-top nav a:hover { color: var(--petrol); } }
 .cm .cm-portal { background: var(--sun); padding: 10px 16px; border-radius: 6px; color: var(--ink); border: 0; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; }
 @media (max-width: 760px) { .cm-top nav a:not(.cm-portal) { display: none; } }
 
@@ -46,11 +46,12 @@
 .cm-sign a { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 26px; color: #fff; text-decoration: none; font-size: clamp(21px, 2.4vw, 28px); font-weight: 800; line-height: 1.15; }
 .cm-sign a + a { border-top: 3px solid rgba(255, 255, 255, .92); }
 .cm-sign small { display: block; font-size: 15px; font-weight: 400; opacity: .9; margin-top: 4px; }
-.cm-sign a:hover .cm-arrow { transform: translateX(4px); }
+@media (hover: hover) and (pointer: fine) { .cm-sign a:hover .cm-arrow { transform: translateX(4px); } }
 .cm-sign .cm-arrow { width: 34px; height: 34px; flex: none; stroke: #fff; stroke-width: 3; fill: none; transition: transform .2s ease; }
 .cm-road { position: absolute; left: 0; right: 0; bottom: 24px; height: 6px; overflow: hidden; }
 .cm-road::before { content: ""; position: absolute; inset: 0 -448px 0 0; background: repeating-linear-gradient(90deg, var(--sun) 0 64px, transparent 64px 112px); }
-@media (max-width: 900px) { .cm-hero { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .cm-hero { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 400px) { .cm-sign a { padding: 16px 18px; gap: 12px; } }
 @media (prefers-reduced-motion: reduce) { .cm-sign .cm-arrow { transition: none; } }
 
 /* Assistant: a calm zone */
@@ -66,7 +67,7 @@
 .cm-thinking { color: var(--muted); font-style: italic; }
 .cm-suggest { display: flex; flex-wrap: wrap; gap: 8px; }
 .cm-suggest button { font: inherit; font-size: 14px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 9px 13px; min-height: 44px; cursor: pointer; color: var(--ink); text-align: left; }
-.cm-suggest button:hover { border-color: var(--petrol); }
+@media (hover: hover) and (pointer: fine) { .cm-suggest button:hover { border-color: var(--petrol); } }
 .cm-next { display: grid; gap: 6px; margin-top: 4px; justify-items: start; }
 .cm-note { font-size: 13px; color: var(--muted); }
 .cm-chat-form { display: flex; gap: 8px; align-items: flex-end; padding: 0 16px 10px; }
@@ -135,7 +136,7 @@
 .cm-news li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .cm-news time { color: var(--muted); font-variant-numeric: tabular-nums; }
 .cm-news button { font: inherit; font-weight: 600; text-align: left; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
-.cm-news button:hover { text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) { .cm-news button:hover { text-decoration: underline; } }
 @media (max-width: 560px) { .cm-news li { grid-template-columns: 1fr; gap: 2px; } }
 
 /* Footer */
@@ -148,7 +149,7 @@
 
 /* Close, launcher and floating assistant */
 .cm-close { margin-left: auto; width: 44px; height: 44px; margin-top: -10px; margin-right: -10px; border: 0; background: none; border-radius: 8px; cursor: pointer; display: grid; place-items: center; flex: none; }
-.cm-close:hover { background: #f1f4f0; }
+@media (hover: hover) and (pointer: fine) { .cm-close:hover { background: #f1f4f0; } }
 .cm-close svg { width: 22px; height: 22px; stroke: var(--ink); stroke-width: 2.2; fill: none; }
 .cm-chat-head { align-items: flex-start; }
 .cm-chat[hidden] { display: none; }
@@ -254,7 +255,7 @@
 .cm-dash em[data-s="Agendada"], .cm-dash em[data-s="Vence logo"] { background: #fdf0bf; color: #6a5200; }
 .cm-short { gap: 8px; }
 .cm-short button { width: 100%; font: inherit; font-weight: 700; text-align: left; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--petrol-deep); padding: 10px 12px; min-height: 44px; cursor: pointer; }
-.cm-short button:hover { border-color: var(--petrol); }
+@media (hover: hover) and (pointer: fine) { .cm-short button:hover { border-color: var(--petrol); } }
 .cm-dash-news { grid-column: span 1; }
 .cm-dash-news time { font-weight: 700; color: var(--petrol); margin-right: 6px; }
 .cm-dash-news .cm-btn { justify-self: start; }

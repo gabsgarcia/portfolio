@@ -1,0 +1,20 @@
+name: Verificar
+
+# Roda em cada PR: se o lint, os tipos ou o build quebrarem, o PR mostra um X antes do merge.
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm run build

@@ -219,7 +219,7 @@ h3 {
   text-decoration: none;
 }
 
-.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .text-link:hover { text-decoration: underline; text-underline-offset: 4px; } }
 
 .tag {
   display: inline-block;
@@ -265,7 +265,8 @@ h3 {
 }
 
 .site-header nav a { text-decoration: none; color: var(--ink-muted); }
-.site-header nav a:hover { color: var(--ink); }
+.site-header nav a:not(.lang-switch) { padding-block: 10px; margin-block: -10px; } /* 44px to tap, same look */
+@media (hover: hover) and (pointer: fine) { .site-header nav a:hover { color: var(--ink); } }
 
 .lang-switch {
   padding: 4px 10px;
@@ -832,7 +833,7 @@ h3 {
 
 .footer-links { display: flex; flex-wrap: wrap; gap: var(--space-6); }
 .footer-links a { text-decoration: none; }
-.footer-links a:hover { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .footer-links a:hover { color: var(--ink); } }
 
 /* Availability bar */
 .avail {
@@ -992,7 +993,7 @@ h3 {
 .case-next { display: grid; gap: var(--space-1); text-align: right; color: var(--on-deep); text-decoration: none; margin-left: auto; }
 .case-next__label { font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-deep-muted); }
 .case-next__title { font: 800 clamp(24px, 4vw, 40px)/1.1 var(--font-display), sans-serif; letter-spacing: -0.02em; }
-.case-next:hover .case-next__title { text-decoration: underline; text-underline-offset: 6px; }
+@media (hover: hover) and (pointer: fine) { .case-next:hover .case-next__title { text-decoration: underline; text-underline-offset: 6px; } }
 .case-next:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; border-radius: var(--radius-sm); }
 .band--tint { background: var(--violet-soft); }
 .prose { display: grid; gap: var(--space-4); font-size: 18px; line-height: 1.65; max-width: 62ch; }

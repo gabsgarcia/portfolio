@@ -120,7 +120,7 @@
 .ks-brand-stamp { width: 16px; height: 29px; color: var(--shu); }
 
 .ks-header nav { display: flex; align-items: center; gap: 22px; }
-.ks-header nav a { text-decoration: none; font-weight: 500; color: var(--sumi-soft); }
+.ks-header nav a { text-decoration: none; font-weight: 500; color: var(--sumi-soft); padding-block: 8px; margin-block: -8px; } /* 44px to tap, same look */
 .ks-header nav abbr { text-decoration: none; font-weight: 700; color: var(--sumi); }
 .ks-header nav a:not(:last-child) { display: none; }
 .ks-header-order { display: none; }

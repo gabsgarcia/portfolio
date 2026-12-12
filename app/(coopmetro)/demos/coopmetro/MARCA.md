@@ -27,7 +27,7 @@ Arquivos oficiais enviados pela Coopmetro (pinheiros verdes + sol amarelo, "COOP
 
 ## Movimento
 
-Só a faixa da estrada correndo devagar e a seta da placa no hover com mouse. Assistente, formulário e portal ficam parados. Reduced motion: tudo parado.
+Só a faixa amarela da estrada, que entra uma vez quando a página abre, e a seta da placa no hover com mouse. Assistente, formulário e portal ficam parados. Reduced motion: tudo parado.
 
 ## Nunca
 
@@ -43,4 +43,4 @@ Só a faixa da estrada correndo devagar e a seta da placa no hover com mouse. As
 - [ ] Amarelo sol só em "Meu portal", estrada e foco.
 - [ ] Logo oficial, sem alteração.
 - [ ] Hover só com mouse; 44px de toque.
-- [ ] Com reduced motion a estrada para.
+- [ ] Com reduced motion a estrada já aparece parada.

@@ -272,6 +272,16 @@ export const projects: Project[] = [
         pt: "No bootcamp, construí a maior parte do app e apresentei sozinha. Em 2026, consertei, escrevi os testes e coloquei no ar.",
         en: "At bootcamp I built most of the app and presented it alone. In 2026 I fixed it, wrote the tests and put it online.",
       },
+      showcase: {
+        alt: {
+          pt: "O Players4Players no computador e no celular: a lista de sessões de jogos com capas e datas, e a home com o título em letras de pixel e os botões para entrar.",
+          en: "Players4Players on a computer and a phone: the list of game sessions with covers and dates, and the home page with the pixel-letter title and the buttons to get in.",
+        },
+      },
+      clips: [
+        { name: "sessoes", device: "desktop", aspect: "1280 / 616", oneVersion: true, caption: { pt: "Entrar numa sessão: a pessoa escolhe o jogo, entra no grupo e manda mensagem no chat, que chega na hora para todo mundo.", en: "Joining a session: pick the game, join the group and send a message in the chat, which reaches everyone in real time." } },
+        { name: "listas", device: "phone", aspect: "540 / 800", oneVersion: true, caption: { pt: "No celular: entrar como visitante e montar uma lista de jogos com as capas.", en: "On a phone: come in as a guest and build a list of games with their covers." } },
+      ],
       problem: {
         pt: [
           "Quem trabalha e estuda tem pouco tempo para jogar, e é difícil achar gente para jogar junto no mesmo horário. O Players4Players junta essas pessoas: você escolhe um jogo, marca dia e hora, e outros jogadores entram na sessão.",

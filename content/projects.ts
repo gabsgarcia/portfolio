@@ -57,8 +57,14 @@ export const projects: Project[] = [
         pt: "Produto meu, do começo ao fim: ideia, design, código, banco de dados e uso da IA.",
         en: "My own product, end to end: idea, design, code, database and the AI integration.",
       },
+      showcase: {
+        alt: {
+          pt: "O RongAlong no computador e no celular, no modo karaokê: o vídeo oficial da música e a letra em tailandês, com a romanização acendendo em rosa e a tradução embaixo.",
+          en: "RongAlong on a computer and a phone, in karaoke mode: the song's official video and the Thai lyrics, with the romanization lighting up in pink and the translation below.",
+        },
+      },
       clips: [
-        { name: "romanizar", device: "desktop", aspect: "960 / 800", oneVersion: true, caption: { pt: "A fã pede a romanização e, uns 30 segundos depois (cortados aqui), cada verso volta romanizado e traduzido. O verso incerto vem marcado \"IA em dúvida\".", en: "The fan asks for the romanization and, about 30 seconds later (cut here), every line comes back romanized and translated. The uncertain line is flagged \"AI unsure\". Interface in Portuguese." } },
+        { name: "romanizar", device: "desktop", aspect: "960 / 790", oneVersion: true, caption: { pt: "A fã pede a romanização e, uns 30 segundos depois (cortados aqui), cada verso volta romanizado e traduzido. O verso incerto vem marcado \"IA em dúvida\".", en: "The fan asks for the romanization and, about 30 seconds later (cut here), every line comes back romanized and translated. The uncertain line is flagged \"AI unsure\". Interface in Portuguese." } },
         { name: "celular", device: "phone", aspect: "540 / 1050", oneVersion: true, caption: { pt: "O modo karaokê no celular, com o vídeo oficial: cada sílaba acende no ritmo, com a tradução embaixo. Interface em inglês.", en: "Karaoke mode on a phone, with the official video: each syllable lights up on the beat, with the translation below." } },
       ],
       problem: {

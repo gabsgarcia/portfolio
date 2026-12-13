@@ -280,7 +280,7 @@ export const projects: Project[] = [
       },
       clips: [
         { name: "sessoes", device: "desktop", aspect: "1280 / 616", oneVersion: true, caption: { pt: "Entrar numa sessão: a pessoa escolhe o jogo, entra no grupo e manda mensagem no chat, que chega na hora para todo mundo.", en: "Joining a session: pick the game, join the group and send a message in the chat, which reaches everyone in real time." } },
-        { name: "listas", device: "phone", aspect: "540 / 800", oneVersion: true, caption: { pt: "No celular: entrar como visitante e montar uma lista de jogos com as capas.", en: "On a phone: come in as a guest and build a list of games with their covers." } },
+        { name: "listas", device: "phone", aspect: "540 / 1080", oneVersion: true, caption: { pt: "No celular: entrar como visitante e montar uma lista de jogos com as capas.", en: "On a phone: come in as a guest and build a list of games with their covers." } },
       ],
       problem: {
         pt: [

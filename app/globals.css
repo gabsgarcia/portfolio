@@ -958,6 +958,7 @@ h3 {
 .case-clips { display: grid; gap: var(--space-8); align-items: start; }
 @media (min-width: 860px) {
   .case-clips--2 { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); }
+  .case-clips--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .case-clip { display: grid; gap: var(--space-3); margin: 0; }
 .case-clip--phone { max-width: 300px; justify-self: center; width: 100%; }
@@ -971,6 +972,7 @@ h3 {
 .case-clip--phone .case-clip__frame { border-radius: 32px; border: 8px solid #1b1d22; }
 .case-clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 .case-clip--phone video { aspect-ratio: 540 / 1168; }
+.case-clip--panel { max-width: 360px; justify-self: center; width: 100%; }
 .case-clip figcaption { font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
 .case-clip__toggle {
   position: absolute;

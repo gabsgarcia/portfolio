@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 type Props = {
   base: string; // e.g. /cases/kissa/folhas or /cases/kissa/folhas-en
-  device: "desktop" | "phone";
+  device: "desktop" | "phone" | "panel";
+  aspect?: string; // the video's own "w / h" when it isn't the default
   caption: string;
   labels: { play: string; pause: string };
 };
@@ -14,7 +15,7 @@ type Props = {
  * Until then (and for visitors who ask for less motion) only the poster shows;
  * they can still press play. Always pausable, so nothing moves against the visitor's will.
  */
-export function CaseClip({ base, device, caption, labels }: Props) {
+export function CaseClip({ base, device, aspect, caption, labels }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -33,20 +34,36 @@ export function CaseClip({ base, device, caption, labels }: Props) {
     const video = ref.current;
     if (!video) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const io = new IntersectionObserver(
+    // Download a little before it shows up, so it is ready...
+    const loader = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoaded(true);
+          loader.disconnect();
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    // ...but only play once most of it is on screen, so the visitor sees it from the start.
+    const player = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           wantPlay.current = !still && !userPaused.current;
           setLoaded(true);
           if (wantPlay.current && video.currentSrc) video.play().catch(() => {});
-        } else if (!video.paused) {
-          video.pause();
+        } else {
+          wantPlay.current = false;
+          if (!video.paused) video.pause();
         }
       },
-      { rootMargin: "200px 0px" },
+      { threshold: 0.6 },
     );
-    io.observe(video);
-    return () => io.disconnect();
+    loader.observe(video);
+    player.observe(video);
+    return () => {
+      loader.disconnect();
+      player.disconnect();
+    };
   }, []);
 
   function toggle() {
@@ -74,6 +91,7 @@ export function CaseClip({ base, device, caption, labels }: Props) {
           preload="none"
           poster={`${base}-poster.webp`}
           aria-label={caption}
+          style={aspect ? { aspectRatio: aspect } : undefined}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         >

@@ -26,8 +26,10 @@ export type Project = {
      *  Files live in public/cases/<slug>/: vitrine.webp and vitrine-en.webp. */
     showcase?: { alt: T };
     /** Short muted loops, public/cases/<slug>/<name>(-en).mp4 + .webm + -poster.webp.
-     *  Keep each under ~1 MB and 5 to 10 seconds. */
-    clips?: { name: string; device: "desktop" | "phone"; caption: T }[];
+     *  Keep each under ~1 MB and 5 to 10 seconds.
+     *  device "panel" = a tall widget (no phone bezel). aspect = the video's own "w / h" when it isn't 16 / 10.
+     *  oneVersion = the same file for both languages (no -en copy), e.g. recordings of a Portuguese UI. */
+    clips?: { name: string; device: "desktop" | "phone" | "panel"; caption: T; aspect?: string; oneVersion?: boolean }[];
     problem: Record<Lang, string[]>;
     solution: Record<Lang, string[]>;
     decisions: Record<Lang, { name: string; text: string }[]>;
@@ -55,6 +57,16 @@ export const projects: Project[] = [
         pt: "Produto meu, do começo ao fim: ideia, design, código, banco de dados e uso da IA.",
         en: "My own product, end to end: idea, design, code, database and the AI integration.",
       },
+      showcase: {
+        alt: {
+          pt: "O RongAlong no computador e no celular, no modo karaokê: o vídeo oficial da música e a letra em tailandês, com a romanização acendendo em rosa e a tradução embaixo.",
+          en: "RongAlong on a computer and a phone, in karaoke mode: the song's official video and the Thai lyrics, with the romanization lighting up in pink and the translation below.",
+        },
+      },
+      clips: [
+        { name: "romanizar", device: "desktop", aspect: "960 / 790", oneVersion: true, caption: { pt: "A fã pede a romanização e, uns 30 segundos depois (cortados aqui), cada verso volta romanizado e traduzido. O verso incerto vem marcado \"IA em dúvida\".", en: "The fan asks for the romanization and, about 30 seconds later (cut here), every line comes back romanized and translated. The uncertain line is flagged \"AI unsure\". Interface in Portuguese." } },
+        { name: "celular", device: "phone", aspect: "540 / 1050", oneVersion: true, caption: { pt: "O modo karaokê no celular, com o vídeo oficial: cada sílaba acende no ritmo, com a tradução embaixo. Interface em inglês.", en: "Karaoke mode on a phone, with the official video: each syllable lights up on the beat, with the translation below." } },
+      ],
       problem: {
         pt: [
           "Fãs latinos e europeus de séries e música tailandesa querem cantar as trilhas, mas não leem o alfabeto tailandês. Ficam presos a imitar o som de ouvido, numa língua muito diferente da sua.",
@@ -199,6 +211,7 @@ export const projects: Project[] = [
       },
       clips: [
         { name: "primeira-aula", device: "desktop", caption: { pt: "A primeira aula passo a passo: o boneco se endireita enquanto a pessoa lê.", en: "The first class step by step: the stick figure straightens up as you read." } },
+        { name: "chat", device: "panel", aspect: "474 / 800", oneVersion: true, caption: { pt: "O assistente responde sobre hérnia e oferece a avaliação. Sobre ônibus ele não tem a informação, então diz isso e passa para a recepção.", en: "The assistant answers about a herniated disc and offers the assessment. It has no bus information, so it says so and hands over to reception. Interface in Portuguese." } },
       ],
       problem: {
         pt: [

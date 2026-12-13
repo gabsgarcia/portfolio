@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 type Props = {
   base: string; // e.g. /cases/kissa/folhas or /cases/kissa/folhas-en
-  device: "desktop" | "phone";
+  device: "desktop" | "phone" | "panel";
+  aspect?: string; // the video's own "w / h" when it isn't the default
   caption: string;
   labels: { play: string; pause: string };
 };
@@ -14,7 +15,7 @@ type Props = {
  * Until then (and for visitors who ask for less motion) only the poster shows;
  * they can still press play. Always pausable, so nothing moves against the visitor's will.
  */
-export function CaseClip({ base, device, caption, labels }: Props) {
+export function CaseClip({ base, device, aspect, caption, labels }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -74,6 +75,7 @@ export function CaseClip({ base, device, caption, labels }: Props) {
           preload="none"
           poster={`${base}-poster.webp`}
           aria-label={caption}
+          style={aspect ? { aspectRatio: aspect } : undefined}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         >

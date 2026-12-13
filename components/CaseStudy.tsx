@@ -53,11 +53,12 @@ export function CaseStudy({ project, lang }: { project: Project; lang: Lang }) {
               <h2 id="motion">{l.motion}</h2>
               <p>{l.motionLead}</p>
             </div>
-            <div className={`case-clips case-clips--${cs.clips.length}`}>
+            <div className={`case-clips case-clips--${clipLayout(cs.clips)}`}>
               {cs.clips.map((c) => (
                 <CaseClip
                   key={c.name}
-                  base={`${media}/${c.name}${suffix}`}
+                  base={`${media}/${c.name}${c.oneVersion ? "" : suffix}`}
+                  aspect={c.aspect}
                   device={c.device}
                   caption={c.caption[lang]}
                   labels={{ play: l.play, pause: l.pause }}
@@ -143,4 +144,10 @@ export function CaseStudy({ project, lang }: { project: Project; lang: Lang }) {
       </section>
     </main>
   );
+}
+
+/** One clip: full width. A tall clip next to a wide one: wide + narrow column. Two wide ones: side by side. */
+function clipLayout(clips: { device: string }[]) {
+  if (clips.length < 2) return "1";
+  return clips.some((c) => c.device !== "desktop") ? "2" : "pair";
 }
